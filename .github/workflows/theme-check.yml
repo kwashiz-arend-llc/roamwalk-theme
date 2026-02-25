@@ -1,0 +1,19 @@
+name: Shopify Theme Check
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.liquid'
+      - '**.json'
+      - 'assets/**'
+
+jobs:
+  theme-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shopify Theme Check
+        uses: shopify/theme-check-action@v2
+        with:
+          theme_root: '.'
+          version: 'latest'

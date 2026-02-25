@@ -1,0 +1,9 @@
+# Theme Check設定
+extends: :theme-app-extension
+
+MatchingTranslations:
+  enabled: true
+RequiredDirectories:
+  enabled: true
+ValidHTMLTranslation:
+  enabled: true

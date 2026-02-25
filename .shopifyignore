@@ -1,0 +1,7 @@
+# GitHub関連ファイル（Shopifyにプッシュ不要）
+.github/
+.gitignore
+.shopifyignore
+.theme-check.yml
+README.md
+scripts/

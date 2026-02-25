@@ -1,0 +1,15 @@
+# Shopify環境固有設定
+config/settings_data.json
+
+# Shopify CLI
+.shopify/
+
+# Node.js
+node_modules/
+
+# バックアップファイル
+*.backup
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db

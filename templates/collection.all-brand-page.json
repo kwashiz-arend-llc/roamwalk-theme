@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "disabled": true,
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": true,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_list_TAnQXj": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_8frHKN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bape"
+          }
+        },
+        "featured_collection_XmdfzN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "kapital"
+          }
+        },
+        "featured_collection_bq9UTg": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "maison-margiela"
+          }
+        },
+        "featured_collection_89iymm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "number-nine"
+          }
+        },
+        "featured_collection_xJGVbt": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "supreme"
+          }
+        },
+        "featured_collection_pBKwW8": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "undercover"
+          }
+        },
+        "featured_collection_WJeGpq": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_MEkLpn": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_8frHKN",
+        "featured_collection_XmdfzN",
+        "featured_collection_bq9UTg",
+        "featured_collection_89iymm",
+        "featured_collection_xJGVbt",
+        "featured_collection_pBKwW8",
+        "featured_collection_WJeGpq",
+        "featured_collection_MEkLpn"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Find By Brand",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 6,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "product-grid",
+    "collection_list_TAnQXj"
+  ]
+}
