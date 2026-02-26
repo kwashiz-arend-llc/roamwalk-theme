@@ -84,13 +84,13 @@
         "accessibility_info": ""
       }
     },
-    "featured_collection_LxCXFw": {
+    "featured_collection_NewArr": {
       "type": "featured-collection",
-      "name": "Trending Item",
+      "name": "New Arrivals",
       "settings": {
-        "collection": "all-items",
-        "products_to_show": 4,
-        "title": "<strong>Trending Item</strong>",
+        "collection": "new-arrivals",
+        "products_to_show": 8,
+        "title": "<strong>New Arrivals</strong>",
         "heading_size": "h1",
         "description": "",
         "show_description": false,
@@ -111,6 +111,78 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "featured_collection_LxCXFw": {
+      "type": "featured-collection",
+      "name": "Pickup for You",
+      "settings": {
+        "collection": "pickup-for-you",
+        "products_to_show": 8,
+        "title": "<strong>Pickup for You</strong>",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": true,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": true,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_TrendVA": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_TrendVA": {
+          "type": "heading",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_TrendVA": {
+          "type": "text",
+          "settings": {
+            "text": ""
+          }
+        },
+        "button_TrendVA": {
+          "type": "button",
+          "settings": {
+            "button_label": "View All",
+            "button_link": "shopify://collections/all-items",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_TrendVA",
+        "text_TrendVA",
+        "button_TrendVA"
+      ],
+      "name": "Pickup for You View All",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 40
       }
     },
     "featured_collection_9NT9PH": {
@@ -154,7 +226,6 @@
         },
         "featured_collection_UEabmi": {
           "type": "featured_collection",
-          "disabled": true,
           "settings": {
             "collection": "rinkan"
           }
@@ -170,38 +241,23 @@
           "settings": {
             "collection": "is-enough"
           }
-        },
-        "featured_collection_KddrGN": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "hiroiris"
-          }
-        },
-        "featured_collection_9a77UF": {
-          "type": "featured_collection",
-          "disabled": true,
-          "settings": {
-            "collection": "sugi"
-          }
         }
       },
       "block_order": [
         "featured_collection_jrrCHG",
         "featured_collection_UEabmi",
         "featured_collection_rEMWbf",
-        "featured_collection_kywH4z",
-        "featured_collection_KddrGN",
-        "featured_collection_9a77UF"
+        "featured_collection_kywH4z"
       ],
-      "name": "Most Favorite Store",
+      "name": "Most Favorite Stores",
       "settings": {
-        "title": "<strong>Most Favorite Store</strong>",
+        "title": "<strong>Most Favorite Stores</strong>",
         "heading_size": "h1",
         "image_ratio": "square",
         "columns_desktop": 4,
         "color_scheme": "",
         "show_view_all": false,
-        "columns_mobile": "1",
+        "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
@@ -240,7 +296,7 @@
         "text_XDdLpb",
         "button_XCTnYA"
       ],
-      "name": "Most Favorite Store View All",
+      "name": "Most Favorite Stores View All",
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -253,16 +309,22 @@
     "collection_list_p6gy6e": {
       "type": "collection-list",
       "blocks": {
+        "featured_collection_4CD8Ng": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "undercover"
+          }
+        },
         "featured_collection_GbN6EP": {
           "type": "featured_collection",
           "settings": {
             "collection": "kapital"
           }
         },
-        "featured_collection_4CD8Ng": {
+        "featured_collection_6Gi7gb": {
           "type": "featured_collection",
           "settings": {
-            "collection": "undercover"
+            "collection": "bape"
           }
         },
         "featured_collection_rtHU3F": {
@@ -271,31 +333,67 @@
             "collection": "number-nine"
           }
         },
-        "featured_collection_6Gi7gb": {
+        "featured_collection_Supr01": {
           "type": "featured_collection",
           "settings": {
-            "collection": "bape"
+            "collection": "supreme"
+          }
+        },
+        "featured_collection_ChrH01": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "chrome-hearts"
+          }
+        },
+        "featured_collection_Rick01": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "rick-owens"
+          }
+        },
+        "featured_collection_StMi01": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "saint-michael"
+          }
+        },
+        "featured_collection_Yohj01": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "yohji-yamamoto"
+          }
+        },
+        "featured_collection_CdG01": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "comme-des-garcons"
           }
         }
       },
       "block_order": [
-        "featured_collection_GbN6EP",
         "featured_collection_4CD8Ng",
+        "featured_collection_GbN6EP",
+        "featured_collection_6Gi7gb",
         "featured_collection_rtHU3F",
-        "featured_collection_6Gi7gb"
+        "featured_collection_Supr01",
+        "featured_collection_ChrH01",
+        "featured_collection_Rick01",
+        "featured_collection_StMi01",
+        "featured_collection_Yohj01",
+        "featured_collection_CdG01"
       ],
-      "name": "Find by Brand",
+      "name": "Pickup Brands",
       "settings": {
-        "title": "<strong>Find by Brand</strong>",
+        "title": "<strong>Pickup Brands</strong>",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 4,
+        "columns_desktop": 5,
         "color_scheme": "",
         "show_view_all": false,
-        "columns_mobile": "1",
+        "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 0
       }
     },
     "rich_text_yVEbdA": {
@@ -331,7 +429,7 @@
         "text_Xkxkr9",
         "button_gYLJT8"
       ],
-      "name": "Find by Store View All",
+      "name": "Pickup Brands View All",
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -430,7 +528,9 @@
   },
   "order": [
     "slideshow_96fG33",
+    "featured_collection_NewArr",
     "featured_collection_LxCXFw",
+    "rich_text_TrendVA",
     "featured_collection_9NT9PH",
     "collection_list_8iDFfm",
     "rich_text_GapeGd",
