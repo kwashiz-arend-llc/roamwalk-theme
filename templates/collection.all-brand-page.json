@@ -39,76 +39,38 @@
         "padding_bottom": 36
       }
     },
-    "collection_list_TAnQXj": {
+    "collection_list_brands": {
       "type": "collection-list",
       "blocks": {
-        "featured_collection_8frHKN": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "bape"
-          }
-        },
-        "featured_collection_XmdfzN": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "kapital"
-          }
-        },
-        "featured_collection_bq9UTg": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "maison-margiela"
-          }
-        },
-        "featured_collection_89iymm": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "number-nine"
-          }
-        },
-        "featured_collection_xJGVbt": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "supreme"
-          }
-        },
-        "featured_collection_pBKwW8": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "undercover"
-          }
-        },
-        "featured_collection_WJeGpq": {
-          "type": "featured_collection",
-          "disabled": true,
-          "settings": {
-            "collection": ""
-          }
-        },
-        "featured_collection_MEkLpn": {
-          "type": "featured_collection",
-          "disabled": true,
-          "settings": {
-            "collection": ""
-          }
-        }
+        "fb_bape": { "type": "featured_collection", "settings": { "collection": "bape" } },
+        "fb_chromehearts": { "type": "featured_collection", "settings": { "collection": "chrome-hearts" } },
+        "fb_commedesgarcons": { "type": "featured_collection", "settings": { "collection": "comme-des-garcons" } },
+        "fb_kapital": { "type": "featured_collection", "settings": { "collection": "kapital" } },
+        "fb_maisonmargiela": { "type": "featured_collection", "settings": { "collection": "maison-margiela" } },
+        "fb_numbernine": { "type": "featured_collection", "settings": { "collection": "number-nine" } },
+        "fb_rickowens": { "type": "featured_collection", "settings": { "collection": "rick-owens" } },
+        "fb_saintmichael": { "type": "featured_collection", "settings": { "collection": "saint-michael" } },
+        "fb_undercover": { "type": "featured_collection", "settings": { "collection": "undercover" } },
+        "fb_yohjiyamamoto": { "type": "featured_collection", "settings": { "collection": "yohji-yamamoto" } }
       },
       "block_order": [
-        "featured_collection_8frHKN",
-        "featured_collection_XmdfzN",
-        "featured_collection_bq9UTg",
-        "featured_collection_89iymm",
-        "featured_collection_xJGVbt",
-        "featured_collection_pBKwW8",
-        "featured_collection_WJeGpq",
-        "featured_collection_MEkLpn"
+        "fb_bape",
+        "fb_chromehearts",
+        "fb_commedesgarcons",
+        "fb_kapital",
+        "fb_maisonmargiela",
+        "fb_numbernine",
+        "fb_rickowens",
+        "fb_saintmichael",
+        "fb_undercover",
+        "fb_yohjiyamamoto"
       ],
-      "name": "t:sections.collection-list.presets.name",
+      "name": "Find By Brand",
       "settings": {
         "title": "Find By Brand",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 6,
+        "columns_desktop": 5,
         "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -121,6 +83,6 @@
   "order": [
     "banner",
     "product-grid",
-    "collection_list_TAnQXj"
+    "collection_list_brands"
   ]
 }

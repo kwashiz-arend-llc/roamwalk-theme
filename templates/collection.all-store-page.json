@@ -48,10 +48,10 @@
             "collection": "roamwalk"
           }
         },
-        "featured_collection_bq9UTg": {
+        "featured_collection_Rnk01": {
           "type": "featured_collection",
           "settings": {
-            "collection": "wyst"
+            "collection": "rinkan"
           }
         },
         "featured_collection_brrBgf": {
@@ -60,10 +60,10 @@
             "collection": "is-enough"
           }
         },
-        "featured_collection_XmdfzN": {
+        "featured_collection_bq9UTg": {
           "type": "featured_collection",
           "settings": {
-            "collection": "sugi"
+            "collection": "wyst"
           }
         },
         "featured_collection_WJeGpq": {
@@ -71,29 +71,21 @@
           "settings": {
             "collection": "hiroiris"
           }
-        },
-        "featured_collection_MEkLpn": {
-          "type": "featured_collection",
-          "disabled": true,
-          "settings": {
-            "collection": ""
-          }
         }
       },
       "block_order": [
         "featured_collection_8frHKN",
-        "featured_collection_bq9UTg",
+        "featured_collection_Rnk01",
         "featured_collection_brrBgf",
-        "featured_collection_XmdfzN",
-        "featured_collection_WJeGpq",
-        "featured_collection_MEkLpn"
+        "featured_collection_bq9UTg",
+        "featured_collection_WJeGpq"
       ],
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "Find By Store",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 6,
+        "columns_desktop": 5,
         "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",

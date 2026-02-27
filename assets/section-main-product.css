@@ -52,7 +52,9 @@ product-info {
   }
 
   .product__media-container .slider-buttons {
-    display: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
   }
 
   .product--right .product__media-wrapper {
@@ -78,14 +80,14 @@ product-info {
 
   .product--medium:not(.product--no-media) .product__media-wrapper,
   .product--small:not(.product--no-media) .product__info-wrapper {
-    max-width: 55%;
-    width: calc(55% - var(--grid-desktop-horizontal-spacing) / 2);
+    max-width: 50%;
+    width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2);
   }
 
   .product--medium:not(.product--no-media) .product__info-wrapper,
   .product--small:not(.product--no-media) .product__media-wrapper {
-    max-width: 45%;
-    width: calc(45% - var(--grid-desktop-horizontal-spacing) / 2);
+    max-width: 50%;
+    width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2);
   }
 }
 
@@ -1513,3 +1515,39 @@ a.product__text {
 .product__title h1,
 .product__title .h1 {
   font-size: 2.1rem !important;  /* ← ここを 1*
+
+/* Custom: Hide thumbnails on desktop, show slider arrows */
+@media screen and (min-width: 750px) {
+  .product--thumbnail_slider .thumbnail-slider {
+    display: none !important;
+  }
+
+  .product__media-container .slider-buttons {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .product__media-container .slider-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 1px solid rgba(var(--color-foreground), 0.1);
+    border-radius: 50%;
+    background: rgb(var(--color-background));
+    cursor: pointer;
+  }
+
+  .product__media-container .slider-button:hover {
+    border-color: rgba(var(--color-foreground), 0.4);
+  }
+
+  .product__media-container .slider-counter {
+    min-width: 4rem;
+    text-align: center;
+  }
+}
