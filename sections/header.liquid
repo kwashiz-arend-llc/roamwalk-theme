@@ -74,6 +74,162 @@
       padding-top: 0.5rem;
     }
   }
+
+  /* Inline search bar in header */
+  .header__inline-search {
+    grid-area: search;
+    display: none;
+    align-items: center;
+    flex: 1;
+    position: relative;
+  }
+
+  @media screen and (min-width: 990px) {
+    .header__inline-search {
+      display: flex;
+    }
+
+    .header--top-left {
+      grid-template-areas:
+        'heading search icons'
+        'navigation navigation navigation' !important;
+      grid-template-columns: max-content 1fr max-content !important;
+      column-gap: 2rem;
+    }
+  }
+
+  .header__inline-search form {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.75);
+    border-radius: 0;
+    overflow: visible;
+    height: 3.6rem;
+  }
+
+  .header__inline-search form:focus-within {
+    border-color: rgb(var(--color-foreground));
+  }
+
+  .header__inline-search .search-icon {
+    display: flex;
+    align-items: center;
+    padding: 0 1rem 0 1.2rem;
+    color: rgba(var(--color-foreground), 0.5);
+    flex-shrink: 0;
+  }
+
+  .header__inline-search .search-icon svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .header__inline-search .search-input {
+    flex: 1;
+    padding: 0 1rem;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    background: transparent;
+    color: rgb(var(--color-foreground));
+    outline: none;
+    transition: none;
+    box-shadow: none;
+  }
+
+  .header__inline-search .search-input:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .header__inline-search .search-input::placeholder {
+    color: rgba(var(--color-foreground), 0.4);
+  }
+
+  /* Hide the browser native clear button on search inputs */
+  .header__inline-search .search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  .header__inline-search .search-submit-btn {
+    padding: 0 2rem;
+    margin: 0.4rem 0.4rem 0.4rem 0;
+    background: #fff;
+    color: #000;
+    border: 0.1rem solid #000;
+    border-radius: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .header__inline-search .search-submit-btn:hover {
+    background-color: #000;
+    color: #fff;
+  }
+
+  .header__inline-search .reset__button {
+    display: none !important;
+  }
+
+  /* Hide nav menu when scrolled */
+  .header__inline-menu--hidden {
+    display: none !important;
+  }
+
+  /* Separator line between search bar row and nav row */
+  @media screen and (min-width: 990px) {
+    .header--top-left .header__inline-menu {
+      border-top: none;
+      padding-top: 0.4rem;
+      position: relative;
+    }
+
+    .header--top-left .header__inline-menu::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+    }
+
+    .header--top-left .header__inline-menu > .list-menu--inline {
+      justify-content: space-around;
+      width: 100%;
+    }
+
+    .header--top-left .header__inline-menu .list-menu__item,
+    .header--top-left .header__inline-menu .header__menu-item {
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      font-size: 1.3rem;
+    }
+  }
+
+  .header__inline-search predictive-search {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .header__inline-search .predictive-search--inline {
+    position: absolute;
+    top: 3.7rem;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    width: 100%;
+  }
 </style>
 
 {%- style -%}
@@ -180,6 +336,52 @@
       {%- endif -%}
     {%- endif -%}
 
+    {%- comment -%} Inline search bar (desktop) {%- endcomment -%}
+    <div class="header__inline-search">
+      {%- if settings.predictive_search_enabled -%}
+        <predictive-search class="header__inline-predictive" data-loading-text="{{ 'accessibility.loading' | t }}">
+      {%- endif -%}
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+        <input type="hidden" name="options[prefix]" value="last">
+        <span class="search-icon">
+          <span class="svg-wrapper">{{ 'icon-search.svg' | inline_asset_content }}</span>
+        </span>
+        <input
+          class="search-input"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="Search for anything"
+          {%- if settings.predictive_search_enabled -%}
+            role="combobox"
+            aria-expanded="false"
+            aria-owns="predictive-search-results-inline"
+            aria-controls="predictive-search-results-inline"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          {%- endif -%}
+        >
+        <button type="reset" class="reset__button field__button hidden" aria-label="{{ 'general.search.reset' | t }}">
+          <span class="svg-wrapper">{{ 'icon-close.svg' | inline_asset_content }}</span>
+        </button>
+        <button type="submit" class="search-submit-btn" aria-label="{{ 'general.search.search' | t }}">
+          SEARCH
+        </button>
+      </form>
+      {%- if settings.predictive_search_enabled -%}
+          <div class="predictive-search predictive-search--inline" tabindex="-1" data-predictive-search>
+            {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+          </div>
+          <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+        </predictive-search>
+      {%- else -%}
+      {%- endif -%}
+    </div>
+
     {%- liquid
       if section.settings.menu != blank
         if section.settings.menu_type_desktop == 'dropdown'
@@ -247,7 +449,10 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {% comment %} Search icon hidden on desktop (inline search bar used instead) {% endcomment %}
+      <div class="large-up-hide">
+        {% render 'header-search', input_id: 'Search-In-Modal' %}
+      </div>
 
       {%- if shop.customer_accounts_enabled -%}
         <a
@@ -368,6 +573,16 @@
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
       if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+
+      // Toggle nav visibility based on scroll position
+      const nav = this.querySelector('.header__inline-menu');
+      if (nav) {
+        if (scrollTop > 10) {
+          nav.classList.add('header__inline-menu--hidden');
+        } else {
+          nav.classList.remove('header__inline-menu--hidden');
+        }
+      }
 
       if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
         this.header.classList.add('scrolled-past-header');

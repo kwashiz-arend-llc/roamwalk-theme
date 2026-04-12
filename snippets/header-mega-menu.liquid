@@ -1,5 +1,8 @@
 {% comment %}
   Renders a megamenu for the header.
+  - Links with grandchildren (3 levels): category-style columns (e.g. MENSWEAR)
+  - Links with children only (2 levels): flat grid (e.g. BRANDS, STORES)
+  - About Us style (few items, no SEE ALL)
 
   Usage:
   {% render 'header-mega-menu' %}
@@ -30,43 +33,77 @@
                 class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
                 tabindex="-1"
               >
-                <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
-                  role="list"
-                >
+                <div class="mega-menu__inner page-width">
+                  {%- assign has_grandchildren = false -%}
                   {%- for childlink in link.links -%}
-                    <li>
-                      <a
-                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
-                        {% if childlink.current %}
-                          aria-current="page"
-                        {% endif %}
-                      >
-                        {{ childlink.title | escape }}
-                      </a>
-                      {%- if childlink.links != blank -%}
-                        <ul class="list-unstyled" role="list">
-                          {%- for grandchildlink in childlink.links -%}
-                            <li>
-                              <a
-                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
-                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
-                                {% if grandchildlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {{ grandchildlink.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    </li>
+                    {%- if childlink.links != blank -%}
+                      {%- assign has_grandchildren = true -%}
+                      {%- break -%}
+                    {%- endif -%}
                   {%- endfor -%}
-                </ul>
+
+                  {%- if has_grandchildren -%}
+                    {%- comment -%} === CATEGORY STYLE (e.g. MENSWEAR) === {%- endcomment -%}
+                    <p class="mega-menu__heading-text">Shop By Category</p>
+                    <div class="mega-menu__columns">
+                      {%- for childlink in link.links -%}
+                        <div class="mega-menu__column">
+                          <a href="{{ childlink.url }}" class="mega-menu__column-heading link">
+                            {{ childlink.title | escape }}
+                          </a>
+                          {%- if childlink.links != blank -%}
+                            <ul class="mega-menu__column-list list-unstyled" role="list">
+                              {%- for grandchildlink in childlink.links -%}
+                                <li>
+                                  <a href="{{ grandchildlink.url }}" class="mega-menu__grid-link link link--text">
+                                    {{ grandchildlink.title | escape }}
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                    <a href="{{ link.url }}" class="mega-menu__see-all link">
+                      SEE ALL {{ link.title | upcase }}
+                    </a>
+
+                  {%- elsif link.links.size <= 5 -%}
+                    {%- comment -%} === SMALL LIST (e.g. ABOUT US) — no heading, no SEE ALL === {%- endcomment -%}
+                    <ul class="mega-menu__grid mega-menu__grid--compact" role="list">
+                      {%- for childlink in link.links -%}
+                        <li>
+                          <a href="{{ childlink.url }}" class="mega-menu__grid-link link link--text">
+                            {{ childlink.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+
+                  {%- else -%}
+                    {%- comment -%} === FLAT GRID STYLE (e.g. BRANDS, STORES) === {%- endcomment -%}
+                    <p class="mega-menu__heading-text">
+                      Shop Popular {{ link.title | escape }}
+                    </p>
+                    <ul class="mega-menu__grid" role="list">
+                      {%- for childlink in link.links -%}
+                        <li>
+                          <a
+                            href="{{ childlink.url }}"
+                            class="mega-menu__grid-link link link--text{% if childlink.current %} mega-menu__link--active{% endif %}"
+                            {% if childlink.current %}aria-current="page"{% endif %}
+                          >
+                            {{ childlink.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                    <a href="{{ link.url }}" class="mega-menu__see-all link">
+                      SEE ALL {{ link.title | upcase }}
+                    </a>
+                  {%- endif -%}
+                </div>
               </div>
             </details>
           </header-menu>

@@ -2371,9 +2371,10 @@ input[type='checkbox'] {
   .header--top-left,
   .header--middle-left:not(.header--has-menu) {
     grid-template-areas:
-      'heading icons'
-      'navigation navigation';
-    grid-template-columns: 1fr auto;
+      'heading search icons'
+      'navigation navigation navigation';
+    grid-template-columns: max-content 1fr max-content;
+    column-gap: 2rem;
   }
 
   .header--top-left.drawer-menu,
@@ -2411,7 +2412,7 @@ input[type='checkbox'] {
   }
 
   .header:not(.header--middle-left, .header--middle-center) .header__inline-menu {
-    margin-top: 1.05rem;
+    margin-top: 0.4rem;
   }
 }
 

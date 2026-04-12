@@ -85,3 +85,87 @@
 .mega-menu__list--condensed .mega-menu__link {
   font-weight: normal;
 }
+
+/* Custom mega menu: 4-column grid layout */
+.mega-menu__inner {
+  padding: 2rem 0;
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.mega-menu__heading-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+  color: rgb(var(--color-foreground));
+}
+
+.mega-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem 4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.mega-menu__grid-link {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.75);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.mega-menu__grid-link:hover {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+}
+
+.mega-menu__see-all {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  padding-top: 0.5rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+.mega-menu__see-all:hover {
+  text-decoration: underline;
+}
+
+/* Category columns layout (e.g. MENSWEAR) */
+.mega-menu__columns {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0 3rem;
+}
+
+.mega-menu__column-heading {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.4rem;
+  border-bottom: none;
+}
+
+.mega-menu__column-heading:hover {
+  text-decoration: underline;
+}
+
+.mega-menu__column-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-menu__column-list li {
+  margin-bottom: 0;
+}
