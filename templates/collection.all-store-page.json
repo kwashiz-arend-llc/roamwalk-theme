@@ -66,10 +66,28 @@
             "collection": "wyst"
           }
         },
+        "featured_collection_AVetLF": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "enclopedia"
+          }
+        },
         "featured_collection_WJeGpq": {
           "type": "featured_collection",
           "settings": {
-            "collection": "hiroiris"
+            "collection": "paradigm-chef-douevre-h"
+          }
+        },
+        "featured_collection_jbAViU": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "heraldo"
+          }
+        },
+        "featured_collection_9wwrGj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "rick"
           }
         }
       },
@@ -78,7 +96,10 @@
         "featured_collection_Rnk01",
         "featured_collection_brrBgf",
         "featured_collection_bq9UTg",
-        "featured_collection_WJeGpq"
+        "featured_collection_AVetLF",
+        "featured_collection_WJeGpq",
+        "featured_collection_jbAViU",
+        "featured_collection_9wwrGj"
       ],
       "name": "t:sections.collection-list.presets.name",
       "settings": {

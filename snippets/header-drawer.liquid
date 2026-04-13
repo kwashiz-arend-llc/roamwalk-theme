@@ -49,6 +49,14 @@
                             </span>
                             {{ link.title | escape }}
                           </button>
+                          {%- if link.links.size > 5 -%}
+                            <a
+                              href="{{ link.url }}"
+                              class="menu-drawer__see-all link link--text focus-inset"
+                            >
+                              SEE ALL {{ link.title | upcase }}
+                            </a>
+                          {%- endif -%}
                           <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
                             {%- for childlink in link.links -%}
                               <li>
@@ -90,6 +98,14 @@
                                         </span>
                                         {{ childlink.title | escape }}
                                       </button>
+                                      {%- if childlink.url != blank -%}
+                                        <a
+                                          href="{{ childlink.url }}"
+                                          class="menu-drawer__see-all link link--text focus-inset"
+                                        >
+                                          SEE ALL {{ childlink.title | upcase }}
+                                        </a>
+                                      {%- endif -%}
                                       <ul
                                         class="menu-drawer__menu list-menu"
                                         role="list"

@@ -12,16 +12,36 @@
     "slideshow_96fG33": {
       "type": "slideshow",
       "blocks": {
+        "slide_copy01": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/top_banner_logo_desktop.jpg",
+            "image_mobile": "shopify://shop_images/top_banner_logo_mobile.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/ura-hara-brands",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
         "slide_xXNeTR": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_2025_12_25_20_34_28.png",
+            "image": "shopify://shop_images/top_banner_ura-hara_desktop.jpg",
+            "image_mobile": "shopify://shop_images/top_banner_ura-hara_mobile.jpg",
             "image_overlay_opacity": 0,
-            "heading": "<em><strong>Bape Archive Selection</strong></em>",
+            "heading": "",
             "heading_size": "h1",
-            "subheading": "<strong>Authentic pieces curated in Japan</strong>",
-            "button_label": "Shop Bape",
-            "link": "shopify://collections/bape",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/ura-hara-brands",
             "button_style_secondary": false,
             "show_text_box": true,
             "box_align": "middle-center",
@@ -33,12 +53,13 @@
         "slide_TMkyT8": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_2025_12_25_20_39_05.png",
+            "image": "shopify://shop_images/top_banner_what_s_roamwalk_desktop.jpg",
+            "image_mobile": "shopify://shop_images/top_banner_what_s_roamwalk_mobile.jpg",
             "image_overlay_opacity": 0,
-            "heading": "<em><strong>About ROAMWALK</strong></em>",
+            "heading": "",
             "heading_size": "h1",
-            "subheading": "<strong>Discover authentic Japanese vintage, curated by ROAMWALK</strong>",
-            "button_label": "About Us",
+            "subheading": "",
+            "button_label": "",
             "link": "shopify://pages/about-us",
             "button_style_secondary": false,
             "show_text_box": true,
@@ -51,12 +72,13 @@
         "slide_MXYKNz": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_2025_12_25_21_00_10.png",
+            "image": "shopify://shop_images/top_banner_shipping_policy_desktop.jpg",
+            "image_mobile": "shopify://shop_images/top_banner_shipping_policy_mobile.jpg",
             "image_overlay_opacity": 0,
-            "heading": "<em><strong>Shipping Policy</strong></em>",
+            "heading": "",
             "heading_size": "h1",
-            "subheading": "<strong>Purchase $500+, Free Shipping</strong>",
-            "button_label": "Shipping Policy",
+            "subheading": "",
+            "button_label": "",
             "link": "shopify://pages/shipping-return-policy",
             "button_style_secondary": false,
             "show_text_box": true,
@@ -68,6 +90,7 @@
         }
       },
       "block_order": [
+        "slide_copy01",
         "slide_xXNeTR",
         "slide_TMkyT8",
         "slide_MXYKNz"
@@ -233,7 +256,7 @@
         "featured_collection_rEMWbf": {
           "type": "featured_collection",
           "settings": {
-            "collection": "wyst"
+            "collection": "heraldo"
           }
         },
         "featured_collection_kywH4z": {

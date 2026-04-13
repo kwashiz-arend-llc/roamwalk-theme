@@ -1,0 +1,200 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- comment -%}
+  More from this Store: タグ store:XXX からストア名を取得し、
+  同じストアの商品を出品順（コレクション順）で表示
+{%- endcomment -%}
+
+{%- assign current_id = product.id -%}
+{%- assign max_products = section.settings.products_to_show -%}
+{%- assign store_name = "" -%}
+
+{%- comment -%} タグから store:XXX を抽出 {%- endcomment -%}
+{%- for tag in product.tags -%}
+  {%- if tag contains "store:" -%}
+    {%- assign store_name = tag | remove: "store:" | strip -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} ストア名のコレクションを取得 {%- endcomment -%}
+{%- assign store_handle = store_name | handleize -%}
+{%- assign store_collection = collections[store_handle] -%}
+
+{%- if store_collection and store_name != "" -%}
+  {%- assign displayed_count = 0 -%}
+  {%- assign has_products = false -%}
+
+  {%- for item in store_collection.products -%}
+    {%- if item.id == current_id -%}{%- continue -%}{%- endif -%}
+    {%- if item.available == false -%}{%- continue -%}{%- endif -%}
+    {%- assign has_products = true -%}
+    {%- break -%}
+  {%- endfor -%}
+
+  {%- if has_products -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="related-products page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
+        {{ section.settings.heading | replace: '[store]', store_name }}
+      </h2>
+      <ul
+        class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+        role="list"
+      >
+        {%- assign skip_card_product_styles = false -%}
+        {%- for item in store_collection.products -%}
+          {%- if displayed_count >= max_products -%}{%- break -%}{%- endif -%}
+          {%- if item.id == current_id -%}{%- continue -%}{%- endif -%}
+          {%- if item.available == false -%}{%- continue -%}{%- endif -%}
+          <li class="grid__item">
+            {% render 'card-product',
+              card_product: item,
+              media_aspect_ratio: section.settings.image_ratio,
+              image_shape: section.settings.image_shape,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_vendor: section.settings.show_vendor,
+              show_rating: section.settings.show_rating,
+              skip_styles: skip_card_product_styles
+            %}
+          </li>
+          {%- assign skip_card_product_styles = true -%}
+          {%- assign displayed_count = displayed_count | plus: 1 -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "More from this Store",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "同じストア（パートナー）の商品を出品順で表示。タグ store:XXX からストア名を自動取得。"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "More from [store]",
+      "label": "Heading ([store] will be replaced with store name)"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "Desktop columns"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "square", "label": "Square" }
+      ],
+      "default": "square",
+      "label": "Image ratio"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        { "value": "default", "label": "Default" }
+      ],
+      "default": "default",
+      "label": "Image shape"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": true,
+      "label": "Show second image on hover"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": true,
+      "label": "Show vendor (brand)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "Show rating"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0, "max": 100, "step": 4, "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0, "max": 100, "step": 4, "unit": "px",
+      "label": "Bottom padding",
+      "default": 28
+    }
+  ]
+}
+{% endschema %}

@@ -2,6 +2,77 @@
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 
+<style>
+  /* Desktop/Mobile image switching */
+  .banner__media img.slideshow__img-desktop {
+    display: block !important;
+    visibility: visible !important;
+  }
+  .banner__media img.slideshow__img-mobile {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  @media screen and (max-width: 749px) {
+    .banner__media img.slideshow__img-desktop {
+      display: none !important;
+      visibility: hidden !important;
+    }
+    .banner__media img.slideshow__img-mobile {
+      display: block !important;
+      visibility: visible !important;
+    }
+  }
+  /* Override banner--small height to 65vh for first-view balance */
+  .slideshow.banner--small {
+    min-height: 65vh !important;
+    max-height: 65vh !important;
+    overflow: hidden !important;
+    scroll-snap-type: x mandatory;
+  }
+  .slideshow.banner--small .slider__slide {
+    flex: 0 0 100% !important;
+    min-width: 100% !important;
+    scroll-snap-align: start;
+  }
+  .slideshow.banner--small .slideshow__media img,
+  .slideshow.banner--small .banner__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  @media screen and (max-width: 749px) {
+    .slideshow.banner--small {
+      min-height: 55vh !important;
+      max-height: 55vh !important;
+    }
+  }
+  /* Clickable slide */
+  .slideshow__slide--clickable {
+    cursor: pointer;
+  }
+  /* Hover zoom effect */
+  .slideshow__slide .slideshow__media {
+    overflow: hidden;
+  }
+  .slideshow__slide .slideshow__media img {
+    transition: transform 0.4s ease;
+  }
+  .slideshow__slide--clickable:hover .slideshow__media img {
+    transform: scale(1.03);
+  }
+  /* Make link wrapper cover entire slide */
+  .slideshow__slide-link-wrapper {
+    display: contents;
+    text-decoration: none;
+    color: inherit;
+  }
+  .slideshow__slide--clickable .slideshow__text-wrapper {
+    position: relative;
+    z-index: 2;
+  }
+</style>
+
 {%- if section.settings.slide_height == 'adapt_image' and section.blocks.first.settings.image != blank -%}
   {%- style -%}
     @media screen and (max-width: 749px) {
@@ -106,13 +177,23 @@
     data-speed="{{ section.settings.change_slides_speed }}"
   >
     {%- for block in section.blocks -%}
+      {%- liquid
+        assign has_text = false
+        if block.settings.heading != blank or block.settings.subheading != blank or block.settings.button_label != blank
+          assign has_text = true
+        endif
+        assign is_clickable_slide = false
+        if block.settings.link != blank and has_text == false
+          assign is_clickable_slide = true
+        endif
+      -%}
       <style>
         #Slide-{{ section.id }}-{{ forloop.index }} .banner__media::after {
           opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};
         }
       </style>
       <div
-        class="slideshow__slide grid__item grid--1-col slider__slide"
+        class="slideshow__slide grid__item grid--1-col slider__slide{% if is_clickable_slide %} slideshow__slide--clickable{% endif %}"
         id="Slide-{{ section.id }}-{{ forloop.index }}"
         {{ block.shopify_attributes }}
         role="group"
@@ -120,6 +201,9 @@
         aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
         tabindex="-1"
       >
+        {%- if is_clickable_slide -%}
+        <a href="{{ block.settings.link }}" class="slideshow__slide-link-wrapper" aria-label="{{ block.settings.heading | default: 'Banner link' | strip_html }}">
+        {%- endif -%}
         <div class="slideshow__media banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}">
           {%- if block.settings.image -%}
             {%- liquid
@@ -136,18 +220,47 @@
                 assign fetch_priority = 'high'
               endif
             -%}
-            {%- if forloop.first %}
-              {{
-                block.settings.image
-                | image_url: width: 3840
-                | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
-              }}
+            {%- if block.settings.image_mobile != blank -%}
+              {%- liquid
+                assign mobile_height = block.settings.image_mobile.width | divided_by: block.settings.image_mobile.aspect_ratio | round
+              -%}
+              {%- if forloop.first %}
+                {{
+                  block.settings.image
+                  | image_url: width: 3840
+                  | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority, class: 'slideshow__img-desktop'
+                }}
+                {{
+                  block.settings.image_mobile
+                  | image_url: width: 1500
+                  | image_tag: height: mobile_height, sizes: '100vw', widths: '375, 550, 750, 1000, 1500', fetchpriority: fetch_priority, class: 'slideshow__img-mobile'
+                }}
+              {%- else -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 3840
+                  | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths, class: 'slideshow__img-desktop'
+                }}
+                {{
+                  block.settings.image_mobile
+                  | image_url: width: 1500
+                  | image_tag: loading: 'lazy', height: mobile_height, sizes: '100vw', widths: '375, 550, 750, 1000, 1500', class: 'slideshow__img-mobile'
+                }}
+              {%- endif -%}
             {%- else -%}
-              {{
-                block.settings.image
-                | image_url: width: 3840
-                | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
-              }}
+              {%- if forloop.first %}
+                {{
+                  block.settings.image
+                  | image_url: width: 3840
+                  | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
+                }}
+              {%- else -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 3840
+                  | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
+                }}
+              {%- endif -%}
             {%- endif -%}
           {%- else -%}
             {%- assign placeholder_slide = forloop.index | modulo: 2 -%}
@@ -158,7 +271,8 @@
             {%- endif -%}
           {%- endif -%}
         </div>
-        <div class="slideshow__text-wrapper banner__content banner__content--{{ block.settings.box_align }} page-width{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if settings.animations_reveal_on_scroll and forloop.index == 1 %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if has_text -%}
+        <div class="slideshow__text-wrapper banner__content banner__content--{{ block.settings.box_align }} page-width{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if settings.animations_reveal_on_scroll and forloop.index == 1 %} scroll-trigger animate--slide-in{% endif %}" style="pointer-events: none;">
           <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient slideshow__text--{{ block.settings.text_alignment }} slideshow__text-mobile--{{ block.settings.text_alignment_mobile }}">
             {%- if block.settings.heading != blank -%}
               <h2 class="banner__heading inline-richtext {{ block.settings.heading_size }}">
@@ -179,6 +293,7 @@
                     role="link" aria-disabled="true"
                   {% endif %}
                   class="button {% if block.settings.button_style_secondary %}button--secondary{% else %}button--primary{% endif %}"
+                  style="pointer-events: auto;"
                 >
                   {{- block.settings.button_label | escape -}}
                 </a>
@@ -186,6 +301,10 @@
             {%- endif -%}
           </div>
         </div>
+        {%- endif -%}
+        {%- if is_clickable_slide -%}
+        </a>
+        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
@@ -260,6 +379,42 @@
 {%- if request.design_mode -%}
   <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
+
+<script>
+  (function() {
+    function initSlideLinks() {
+      var slides = document.querySelectorAll('.slideshow__slide--clickable');
+      if (slides.length === 0) {
+        setTimeout(initSlideLinks, 500);
+        return;
+      }
+      slides.forEach(function(slide) {
+        var startX, startY, startTime;
+        slide.addEventListener('pointerdown', function(e) {
+          startX = e.clientX;
+          startY = e.clientY;
+          startTime = Date.now();
+        });
+        slide.addEventListener('pointerup', function(e) {
+          if (!startX) return;
+          var dx = Math.abs(e.clientX - startX);
+          var dy = Math.abs(e.clientY - startY);
+          var dt = Date.now() - startTime;
+          startX = null;
+          if (dx > 10 || dy > 10 || dt > 300) return;
+          if (e.target.closest('button') || e.target.closest('a')) return;
+          var link = slide.getAttribute('data-slide-link');
+          if (link) window.location.href = link;
+        });
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSlideLinks);
+    } else {
+      initSlideLinks();
+    }
+  })();
+</script>
 
 {% schema %}
 {
@@ -394,6 +549,11 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile image"
         },
         {
           "type": "range",

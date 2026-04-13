@@ -39,43 +39,239 @@
         "padding_bottom": 36
       }
     },
-    "collection_list_brands": {
+    "collection_list_brands_1": {
       "type": "collection-list",
       "blocks": {
-        "fb_bape": { "type": "featured_collection", "settings": { "collection": "bape" } },
-        "fb_chromehearts": { "type": "featured_collection", "settings": { "collection": "chrome-hearts" } },
-        "fb_commedesgarcons": { "type": "featured_collection", "settings": { "collection": "comme-des-garcons" } },
-        "fb_kapital": { "type": "featured_collection", "settings": { "collection": "kapital" } },
-        "fb_maisonmargiela": { "type": "featured_collection", "settings": { "collection": "maison-margiela" } },
-        "fb_numbernine": { "type": "featured_collection", "settings": { "collection": "number-nine" } },
-        "fb_rickowens": { "type": "featured_collection", "settings": { "collection": "rick-owens" } },
-        "fb_saintmichael": { "type": "featured_collection", "settings": { "collection": "saint-michael" } },
-        "fb_undercover": { "type": "featured_collection", "settings": { "collection": "undercover" } },
-        "fb_yohjiyamamoto": { "type": "featured_collection", "settings": { "collection": "yohji-yamamoto" } }
+        "fb_auralee": {
+          "type": "featured_collection",
+          "settings": { "collection": "auralee" }
+        },
+        "fb_balenciaga": {
+          "type": "featured_collection",
+          "settings": { "collection": "balenciaga" }
+        },
+        "fb_bape": {
+          "type": "featured_collection",
+          "settings": { "collection": "bape" }
+        },
+        "fb_chromehearts": {
+          "type": "featured_collection",
+          "settings": { "collection": "chrome-hearts" }
+        },
+        "fb_commedesgarcons": {
+          "type": "featured_collection",
+          "settings": { "collection": "comme-des-garcons" }
+        },
+        "fb_dior": {
+          "type": "featured_collection",
+          "settings": { "collection": "dior" }
+        },
+        "fb_driesvannoten": {
+          "type": "featured_collection",
+          "settings": { "collection": "dries-van-noten" }
+        },
+        "fb_enfantsriches": {
+          "type": "featured_collection",
+          "settings": { "collection": "enfants-riches-deprimes" }
+        },
+        "fb_entirestudios": {
+          "type": "featured_collection",
+          "settings": { "collection": "entire-studios" }
+        },
+        "fb_evisu": {
+          "type": "featured_collection",
+          "settings": { "collection": "evisu" }
+        },
+        "fb_fearofgod": {
+          "type": "featured_collection",
+          "settings": { "collection": "fear-of-god" }
+        },
+        "fb_goodenough": {
+          "type": "featured_collection",
+          "settings": { "collection": "goodenough" }
+        }
       },
       "block_order": [
+        "fb_auralee",
+        "fb_balenciaga",
         "fb_bape",
         "fb_chromehearts",
         "fb_commedesgarcons",
-        "fb_kapital",
-        "fb_maisonmargiela",
-        "fb_numbernine",
-        "fb_rickowens",
-        "fb_saintmichael",
-        "fb_undercover",
-        "fb_yohjiyamamoto"
+        "fb_dior",
+        "fb_driesvannoten",
+        "fb_enfantsriches",
+        "fb_entirestudios",
+        "fb_evisu",
+        "fb_fearofgod",
+        "fb_goodenough"
       ],
-      "name": "Find By Brand",
+      "name": "Find By Brands",
       "settings": {
-        "title": "Find By Brand",
+        "title": "Find By Brands",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+
+    "collection_list_brands_2": {
+      "type": "collection-list",
+      "blocks": {
+        "fb_humanmade": {
+          "type": "featured_collection",
+          "settings": { "collection": "human-made" }
+        },
+        "fb_hystericglamour": {
+          "type": "featured_collection",
+          "settings": { "collection": "hysteric-glamour" }
+        },
+        "fb_isseymiyake": {
+          "type": "featured_collection",
+          "settings": { "collection": "issey-miyake" }
+        },
+        "fb_jeanpaulgaultier": {
+          "type": "featured_collection",
+          "settings": { "collection": "jean-paul-gaultier" }
+        },
+        "fb_jilsander": {
+          "type": "featured_collection",
+          "settings": { "collection": "jil-sander" }
+        },
+        "fb_junyawatanabe": {
+          "type": "featured_collection",
+          "settings": { "collection": "junya-watanabe" }
+        },
+        "fb_kapital": {
+          "type": "featured_collection",
+          "settings": { "collection": "kapital" }
+        },
+        "fb_kenzo": {
+          "type": "featured_collection",
+          "settings": { "collection": "kenzo" }
+        },
+        "fb_maisonmargiela": {
+          "type": "featured_collection",
+          "settings": { "collection": "maison-margiela" }
+        },
+        "fb_maisonmiharayasuhiro": {
+          "type": "featured_collection",
+          "settings": { "collection": "maison-mihara-yasuhiro" }
+        },
+        "fb_needles": {
+          "type": "featured_collection",
+          "settings": { "collection": "needles" }
+        },
+        "fb_numbernine": {
+          "type": "featured_collection",
+          "settings": { "collection": "number-nine" }
+        }
+      },
+      "block_order": [
+        "fb_humanmade",
+        "fb_hystericglamour",
+        "fb_isseymiyake",
+        "fb_jeanpaulgaultier",
+        "fb_jilsander",
+        "fb_junyawatanabe",
+        "fb_kapital",
+        "fb_kenzo",
+        "fb_maisonmargiela",
+        "fb_maisonmiharayasuhiro",
+        "fb_needles",
+        "fb_numbernine"
+      ],
+      "name": "",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collection_list_brands_3": {
+      "type": "collection-list",
+      "blocks": {
+        "fb_rafsimons": {
+          "type": "featured_collection",
+          "settings": { "collection": "raf-simons" }
+        },
+        "fb_rickowens": {
+          "type": "featured_collection",
+          "settings": { "collection": "rick-owens" }
+        },
+        "fb_sacai": {
+          "type": "featured_collection",
+          "settings": { "collection": "sacai" }
+        },
+        "fb_saintlaurent": {
+          "type": "featured_collection",
+          "settings": { "collection": "saint-laurent-paris" }
+        },
+        "fb_saintmichael": {
+          "type": "featured_collection",
+          "settings": { "collection": "saint-michael" }
+        },
+        "fb_stussy": {
+          "type": "featured_collection",
+          "settings": { "collection": "stussy" }
+        },
+        "fb_undercover": {
+          "type": "featured_collection",
+          "settings": { "collection": "undercover" }
+        },
+        "fb_valentino": {
+          "type": "featured_collection",
+          "settings": { "collection": "valentino" }
+        },
+        "fb_visvim": {
+          "type": "featured_collection",
+          "settings": { "collection": "visvim" }
+        },
+        "fb_wtaps": {
+          "type": "featured_collection",
+          "settings": { "collection": "wtaps" }
+        },
+        "fb_yohjiyamamoto": {
+          "type": "featured_collection",
+          "settings": { "collection": "yohji-yamamoto" }
+        }
+      },
+      "block_order": [
+        "fb_rafsimons",
+        "fb_rickowens",
+        "fb_sacai",
+        "fb_saintlaurent",
+        "fb_saintmichael",
+        "fb_stussy",
+        "fb_undercover",
+        "fb_valentino",
+        "fb_visvim",
+        "fb_wtaps",
+        "fb_yohjiyamamoto"
+      ],
+      "name": "",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
         "padding_bottom": 36
       }
     }
@@ -83,6 +279,8 @@
   "order": [
     "banner",
     "product-grid",
-    "collection_list_brands"
+    "collection_list_brands_1",
+    "collection_list_brands_2",
+    "collection_list_brands_3"
   ]
 }

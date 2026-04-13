@@ -241,3 +241,27 @@ details[open].menu-opening > .menu-drawer__submenu {
     transition: none !important;
   }
 }
+
+/* SEE ALL link in mobile drawer submenu */
+.menu-drawer__see-all {
+  display: block;
+  padding: 1rem 2.6rem 1rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.menu-drawer__see-all:hover {
+  text-decoration: underline;
+}
+
+/* Uppercase top-level menu items in mobile drawer */
+.menu-drawer__menu.has-submenu > li > .menu-drawer__menu-item,
+.menu-drawer__menu.has-submenu > li > details > summary.menu-drawer__menu-item {
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+}
