@@ -59,3 +59,9 @@
 .collection-list-view-all {
   margin-top: 2rem;
 }
+
+/* Uppercase collection card titles */
+.collection-list-wrapper .card__heading {
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+}

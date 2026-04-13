@@ -16,20 +16,6 @@
 {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
 {{ 'component-swatch.css' | asset_url | stylesheet_tag }}
 
-<style>
-  .facets__subcategory-group { border: none; }
-  .facets__subcategory-group > summary { list-style: none; }
-  .facets__subcategory-group > summary::-webkit-details-marker { display: none; }
-  .facets__subcategory-group > summary::marker { display: none; }
-  .facets__subcategory-caret { transition: transform 0.2s ease; }
-  .facets__subcategory-caret svg { width: 1rem; height: 1rem; }
-  .facets__subcategory-group[open] > summary .facets__subcategory-caret { transform: rotate(180deg); }
-  .facets__subcategory-list { padding-bottom: 0.4rem; }
-  .facets__subcategory-item .facet-checkbox input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
-  .mobile-facets__list .facets__subcategory-group { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .mobile-facets__list .facets__subcategory-group .facets__subcategory-list { padding-left: 0.8rem; }
-</style>
-
 {%- liquid
   assign sort_by = results.sort_by | default: results.default_sort_by
   assign total_active_values = 0
@@ -88,27 +74,10 @@
                 </div>
                 {%- for filter in results.filters -%}
                   {%- for value in filter.active_values -%}
-                    {%- liquid
-                      assign _pill_label = filter.label | escape
-                      assign _pill_value = value.label | escape
-                      assign _pill_hidden = false
-                      assign _val_lower = value.label | downcase
-                      if _val_lower contains 'store:'
-                        assign _pill_hidden = true
-                      elsif _val_lower contains 'subcategory:'
-                        assign _pill_label = 'Category'
-                        assign _pill_value = value.label | remove: 'subcategory:' | strip
-                      elsif _val_lower contains 'size_'
-                        assign _pill_label = 'Size'
-                        assign _size_parts = value.label | split: ':'
-                        assign _pill_value = _size_parts | last | strip
-                      endif
-                    -%}
-                    {%- unless _pill_hidden -%}
                     <facet-remove>
                       <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                         <span class="active-facets__button-inner button button--tertiary">
-                          {{ _pill_label }}: {{ _pill_value }}
+                          {{ filter.label | escape }}: {{ value.label | escape }}
                           <span class="svg-wrapper">
                             {{- 'icon-close-small.svg' | inline_asset_content -}}
                           </span>
@@ -116,7 +85,6 @@
                         </span>
                       </a>
                     </facet-remove>
-                    {%- endunless -%}
                   {%- endfor -%}
                   {% if filter.type == 'price_range' %}
                     {% assign min = filter.min_value.value %}
@@ -136,21 +104,10 @@
                     {%- endif -%}
                   {% endif %}
                 {%- endfor -%}
-                {% comment %} Keyword pill - DISABLED for now
-                <span id="keyword-pill-desktop" class="keyword-pill-container" style="display:none;">
-                  <a href="#" class="active-facets__button active-facets__button--light" onclick="clearKeywordFilter(); return false;">
-                    <span class="active-facets__button-inner button button--tertiary">
-                      Keyword: <span class="keyword-pill-value"></span>
-                      <span class="svg-wrapper">
-                        {{- 'icon-close-small.svg' | inline_asset_content -}}
-                      </span>
-                    </span>
-                  </a>
-                </span>
-                {% endcomment %}
               </div>
             {%- endif -%}
 
+            <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
             {%- for filter in results.filters -%}
               {% liquid
@@ -168,211 +125,6 @@
 
               {% case filter.type %}
                 {% when 'boolean', 'list' %}
-                  {% comment %} Hide product_type filter (replaced by hierarchical tag UI) {% endcomment %}
-                  {%- if filter.param_name == 'filter.v.product_type' -%}
-                    {% continue %}
-                  {%- endif -%}
-
-                  {% comment %} Hierarchical category filter from tags {% endcomment %}
-                  {%- if filter.param_name == 'filter.p.tag' and filter_type == 'vertical' -%}
-                    {%- liquid
-                      assign has_subcategory = false
-                      for value in filter.values
-                        assign val_str = value.label | downcase
-                        if val_str contains 'subcategory:'
-                          assign has_subcategory = true
-                          break
-                        endif
-                      endfor
-                    -%}
-                    {%- if has_subcategory -%}
-                      <details
-                        id="Details-category-hierarchy-{{ section.id }}"
-                        class="facets__disclosure-vertical js-filter"
-                        data-index="{{ forloop.index }}"
-                        open
-                      >
-                        <summary class="facets__summary caption-large focus-offset">
-                          <div>
-                            <span class="facets__summary-label">Category</span>
-                            {{- 'icon-caret.svg' | inline_asset_content -}}
-                          </div>
-                        </summary>
-                        <div class="facets__display-vertical">
-                          <fieldset class="facets-wrap facets-wrap-vertical">
-                            <legend class="visually-hidden">Category</legend>
-                            <div id="category-hierarchy-{{ section.id }}" data-filter-param="{{ filter.param_name | escape }}">
-                              {%- for value in filter.values -%}
-                                {%- liquid
-                                  assign val_label = value.label
-                                  assign val_lower = val_label | downcase
-                                  assign is_store_tag = false
-                                  if val_lower contains 'store:'
-                                    assign is_store_tag = true
-                                  endif
-                                  assign is_size_tag = false
-                                  if val_lower contains 'size_'
-                                    assign is_size_tag = true
-                                  endif
-                                  assign is_subcategory_tag = false
-                                  if val_lower contains 'subcategory:'
-                                    assign is_subcategory_tag = true
-                                  endif
-                                -%}
-                                {%- unless is_store_tag or is_size_tag -%}
-                                  {%- if is_subcategory_tag -%}
-                                    {%- liquid
-                                      assign is_disabled = false
-                                      assign clean_label = val_label | remove: 'subcategory:' | strip
-                                    -%}
-                                    <div
-                                      class="facets__subcategory-item"
-                                      data-subcategory-label="{{ clean_label }}"
-                                      style="display: none;"
-                                    >
-                                      <label
-                                        for="Filter-tag-{{ forloop.index }}-{{ section.id }}"
-                                        class="facets__label facet-checkbox{% if is_disabled %} disabled{% endif %}{% if value.active %} active{% endif %}"
-                                      >
-                                        <input
-                                          type="checkbox"
-                                          name="{{ value.param_name }}"
-                                          value="{{ value.value }}"
-                                          id="Filter-tag-{{ forloop.index }}-{{ section.id }}"
-                                          {% if value.active %}checked{% endif %}
-                                          {% if is_disabled %}disabled{% endif %}
-                                        >
-                                        {{- 'square.svg' | inline_asset_content -}}
-                                        <div class="svg-wrapper">{{- 'icon-checkmark.svg' | inline_asset_content -}}</div>
-                                        <span class="facet-checkbox__text" aria-hidden="true">
-                                          <span class="facet-checkbox__text-label">{{ clean_label }}</span>&nbsp;({{ value.count }})
-                                        </span>
-                                      </label>
-                                    </div>
-                                  {%- endif -%}
-                                {%- endunless -%}
-                              {%- endfor -%}
-                            </div>
-                          </fieldset>
-                        </div>
-                      </details>
-                    {%- endif -%}
-
-                    {% continue %}
-                  {%- endif -%}
-
-                  {% comment %} Size option filter - custom grouped UI (desktop) {% endcomment %}
-                  {%- if filter.param_name == 'filter.v.option.size' and filter_type == 'vertical' -%}
-                    <details
-                      id="Details-size-grouped-{{ section.id }}"
-                      class="facets__disclosure-vertical js-filter"
-                      data-index="{{ forloop.index }}"
-                    >
-                      <summary class="facets__summary caption-large focus-offset">
-                        <div>
-                          <span class="facets__summary-label">Size</span>
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </div>
-                      </summary>
-                      <div class="facets__display-vertical">
-                        <fieldset class="facets-wrap facets-wrap-vertical">
-                          <legend class="visually-hidden">Size</legend>
-                          <div id="size-grouped-{{ section.id }}" data-size-filter-param="{{ filter.param_name | escape }}">
-                            {%- for value in filter.values -%}
-                              <div
-                                class="facets__size-option-item"
-                                data-size-value="{{ value.value | escape }}"
-                                data-size-label="{{ value.label | escape }}"
-                                data-size-count="{{ value.count }}"
-                                data-size-active="{% if value.active %}1{% else %}0{% endif %}"
-                                data-size-param="{{ value.param_name | escape }}"
-                                style="display:none;"
-                              ></div>
-                            {%- endfor -%}
-                          </div>
-                        </fieldset>
-                      </div>
-                    </details>
-                    {% continue %}
-                  {%- endif -%}
-
-                  {% comment %} Brand (vendor) filter with search box (desktop) {% endcomment %}
-                  {%- if filter.param_name == 'filter.p.vendor' and filter_type == 'vertical' -%}
-                    <details
-                      id="Details-brand-search-{{ section.id }}"
-                      class="facets__disclosure-vertical js-filter"
-                      data-index="{{ forloop.index }}"
-                    >
-                      <summary class="facets__summary caption-large focus-offset">
-                        <div>
-                          <span class="facets__summary-label">
-                            {{- filter.label | escape }}
-                            <span class="facets__selected{% if filter.active_values.size == 0 %} hidden{% endif %}">
-                              ({{ filter.active_values.size }})</span>
-                          </span>
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </div>
-                      </summary>
-                      <div class="facets__display-vertical">
-                        <fieldset class="facets-wrap facets-wrap-vertical">
-                          <legend class="visually-hidden">{{ filter.label | escape }}</legend>
-                          <div style="padding: 0 0 0.6rem 0;">
-                            <input
-                              type="text"
-                              id="BrandSearch-{{ section.id }}"
-                              class="brand-search-input"
-                              placeholder="Search brands..."
-                              style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid rgba(var(--color-foreground), 0.15); border-radius: 0; font-size: 1.3rem; font-family: inherit; background: transparent;"
-                              autocomplete="off"
-                            >
-                          </div>
-                          <ul
-                            id="BrandList-{{ section.id }}"
-                            class="facets-layout facets-layout-list facets-layout-list--text facets__list--vertical list-unstyled"
-                            role="list"
-                          >
-                            {%- liquid
-                              assign sorted_values = filter.values
-                              if filter.operator == 'AND'
-                                assign active_filter_values = filter.values | where: 'active', true
-                                assign inactive_filter_values = filter.values | where: 'active', false
-                                assign sorted_values = active_filter_values | concat: inactive_filter_values
-                              endif
-                            -%}
-                            {%- for value in sorted_values -%}
-                              {% liquid
-                                assign input_id = 'Filter-brand-' | append: forloop.index | append: '-' | append: section.id
-                                assign is_disabled = false
-                                if value.count == 0 and value.active == false
-                                  assign is_disabled = true
-                                endif
-                              %}
-                              <li class="list-menu__item facets__item brand-filter-item" data-brand-name="{{ value.label | downcase | escape }}">
-                                <label for="{{ input_id }}" class="facets__label facet-checkbox{% if is_disabled %} disabled{% endif %}{% if value.active %} active{% endif %}">
-                                  <input
-                                    type="checkbox"
-                                    name="{{ value.param_name }}"
-                                    value="{{ value.value }}"
-                                    id="{{ input_id }}"
-                                    {% if value.active %}checked{% endif %}
-                                    {% if is_disabled %}disabled{% endif %}
-                                  >
-                                  {{- 'square.svg' | inline_asset_content -}}
-                                  <div class="svg-wrapper">{{- 'icon-checkmark.svg' | inline_asset_content -}}</div>
-                                  <span class="facet-checkbox__text" aria-hidden="true">
-                                    <span class="facet-checkbox__text-label">{{ value.label | escape }}</span>&nbsp;({{ value.count }})
-                                  </span>
-                                </label>
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        </fieldset>
-                      </div>
-                    </details>
-                    {% continue %}
-                  {%- endif -%}
-
-                  {% comment %} Standard filter UI {% endcomment %}
                   <details
                     id="Details-{{ filter.param_name | escape }}-{{ section.id }}"
                     class="{% if filter_type == 'horizontal' %}disclosure-has-popup facets__disclosure{% else %} facets__disclosure-vertical{% endif %} js-filter"
@@ -582,35 +334,16 @@
                   </details>
               {% endcase %}
             {%- endfor -%}
-
-            {% comment %} Keyword search is rendered OUTSIDE the form below {% endcomment %}
           </div>
           {% comment %} Pills after filtes on filter type horizontal {% endcomment %}
           {%- if filter_type == 'horizontal' -%}
             <div class="active-facets active-facets-desktop">
               {%- for filter in results.filters -%}
                 {%- for value in filter.active_values -%}
-                  {%- liquid
-                    assign _pill_label = filter.label | escape
-                    assign _pill_value = value.label | escape
-                    assign _pill_hidden = false
-                    assign _val_lower = value.label | downcase
-                    if _val_lower contains 'store:'
-                      assign _pill_hidden = true
-                    elsif _val_lower contains 'subcategory:'
-                      assign _pill_label = 'Category'
-                      assign _pill_value = value.label | remove: 'subcategory:' | strip
-                    elsif _val_lower contains 'size_'
-                      assign _pill_label = 'Size'
-                      assign _size_parts = value.label | split: ':'
-                      assign _pill_value = _size_parts | last | strip
-                    endif
-                  -%}
-                  {%- unless _pill_hidden -%}
                   <facet-remove>
                     <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                       <span class="active-facets__button-inner button button--tertiary">
-                        {{ _pill_label }}: {{ _pill_value }}
+                        {{ filter.label | escape }}: {{ value.label | escape }}
                         <span class="svg-wrapper">
                           {{- 'icon-close-small.svg' | inline_asset_content -}}
                         </span>
@@ -618,7 +351,6 @@
                       </span>
                     </a>
                   </facet-remove>
-                  {%- endunless -%}
                 {%- endfor -%}
                 {% if filter.type == 'price_range' %}
                   {% assign min = filter.min_value.value %}
@@ -705,36 +437,6 @@
         {%- endif -%}
       </form>
     </facet-filters-form>
-
-    {% comment %} Keyword search - DISABLED for now, see TODO {% endcomment %}
-    {% comment %}
-    {%- if enable_filtering and filter_type == 'vertical' -%}
-      <details
-        id="Details-keyword-search-{{ section.id }}"
-        class="facets__disclosure-vertical"
-        style="margin-top: -1px;"
-      >
-        <summary class="facets__summary caption-large focus-offset">
-          <div>
-            <span class="facets__summary-label">Filter by Keyword</span>
-            {{- 'icon-caret.svg' | inline_asset_content -}}
-          </div>
-        </summary>
-        <div class="facets__display-vertical">
-          <div style="padding: 0 0 1rem 0;">
-            <input
-              type="text"
-              id="KeywordSearch-{{ section.id }}"
-              placeholder="Search products..."
-              style="width: 100%; padding: 0.8rem 1rem; border: 1px solid rgba(var(--color-foreground), 0.15); border-radius: 0; font-size: 1.4rem; font-family: inherit; background: transparent;"
-              autocomplete="off"
-            >
-          </div>
-        </div>
-      </details>
-    {%- endif -%}
-    {% endcomment %}
-
   {%- endif -%}
   {% comment %}  Drawer and mobile filter {% endcomment %}
   <menu-drawer
@@ -818,281 +520,6 @@
 
                   {% case filter.type %}
                     {% when 'boolean', 'list' %}
-                      {% comment %} Hide product_type filter on mobile (replaced by hierarchical tag UI) {% endcomment %}
-                      {%- if filter.param_name == 'filter.v.product_type' -%}
-                        {% continue %}
-                      {%- endif -%}
-
-                      {% comment %} Hierarchical category filter from tags (mobile) {% endcomment %}
-                      {%- if filter.param_name == 'filter.p.tag' -%}
-                        {%- liquid
-                          assign has_subcategory_mobile = false
-                          for value in filter.values
-                            assign val_str_m = value.label | downcase
-                            if val_str_m contains 'subcategory:'
-                              assign has_subcategory_mobile = true
-                              break
-                            endif
-                          endfor
-                        -%}
-                        {%- if has_subcategory_mobile -%}
-                          <details
-                            id="Details-Mobile-category-hierarchy-{{ section.id }}"
-                            class="mobile-facets__details js-filter"
-                            data-index="mobile-{{ forloop.index }}"
-                          >
-                            <summary class="mobile-facets__summary focus-inset">
-                              <div>
-                                <span>Category</span>
-                                <span class="mobile-facets__arrow">
-                                  {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                </span>
-                              </div>
-                            </summary>
-                            <div
-                              id="FacetMobile-category-{{ section.id }}"
-                              class="mobile-facets__submenu gradient"
-                            >
-                              <button
-                                class="mobile-facets__close-button link link--text focus-inset"
-                                aria-expanded="true"
-                                type="button"
-                              >
-                                {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                <span>Category</span>
-                              </button>
-                              <div id="category-hierarchy-mobile-{{ section.id }}" data-filter-param="{{ filter.param_name | escape }}" class="mobile-facets__list">
-                                {%- for value in filter.values -%}
-                                  {%- liquid
-                                    assign val_label_m = value.label
-                                    assign val_lower_m = val_label_m | downcase
-                                    assign is_store_tag_m = false
-                                    if val_lower_m contains 'store:'
-                                      assign is_store_tag_m = true
-                                    endif
-                                    assign is_size_tag_m = false
-                                    if val_lower_m contains 'size_'
-                                      assign is_size_tag_m = true
-                                    endif
-                                    assign is_subcategory_tag_m = false
-                                    if val_lower_m contains 'subcategory:'
-                                      assign is_subcategory_tag_m = true
-                                    endif
-                                  -%}
-                                  {%- unless is_store_tag_m or is_size_tag_m -%}
-                                    {%- if is_subcategory_tag_m -%}
-                                      {%- liquid
-                                      assign is_disabled_m = false
-                                      assign clean_label_m = val_label_m | remove: 'subcategory:' | strip
-                                      -%}
-                                      <div
-                                        class="facets__subcategory-item"
-                                        data-subcategory-label="{{ clean_label_m }}"
-                                        style="display: none;"
-                                      >
-                                        <label
-                                          for="Filter-tag-mobile-{{ forloop.index }}-{{ section.id }}"
-                                          class="facets__label mobile-facets__label facet-checkbox{% if is_disabled_m %} disabled{% endif %}{% if value.active %} active{% endif %}"
-                                        >
-                                          <input
-                                            class="mobile-facets__checkbox"
-                                            type="checkbox"
-                                            name="{{ value.param_name }}"
-                                            value="{{ value.value }}"
-                                            id="Filter-tag-mobile-{{ forloop.index }}-{{ section.id }}"
-                                            {% if value.active %}checked{% endif %}
-                                            {% if is_disabled_m %}disabled{% endif %}
-                                          >
-                                          <span class="mobile-facets__highlight"></span>
-                                          {{- 'square.svg' | inline_asset_content -}}
-                                          {{- 'icon-checkmark.svg' | inline_asset_content -}}
-                                          <span class="facet-checkbox__text" aria-hidden="true">
-                                            <span class="facet-checkbox__text-label">{{ clean_label_m }}</span>&nbsp;({{ value.count }})
-                                          </span>
-                                        </label>
-                                      </div>
-                                    {%- endif -%}
-                                  {%- endunless -%}
-                                {%- endfor -%}
-                              </div>
-                              <div class="mobile-facets__footer gradient">
-                                <facet-remove class="mobile-facets__clear-wrapper">
-                                  <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
-                                    {{- 'products.facets.clear' | t -}}
-                                  </a>
-                                </facet-remove>
-                                <button
-                                  type="button"
-                                  class="button button--primary"
-                                  onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
-                                >
-                                  {{ 'products.facets.apply' | t }}
-                                </button>
-                              </div>
-                            </div>
-                          </details>
-                        {%- endif -%}
-
-                        {% continue %}
-                      {%- endif -%}
-
-                      {% comment %} Size option filter - custom grouped UI (mobile) {% endcomment %}
-                      {%- if filter.param_name == 'filter.v.option.size' -%}
-                        <details
-                          id="Details-Mobile-size-grouped-{{ section.id }}"
-                          class="mobile-facets__details js-filter"
-                          data-index="mobile-{{ forloop.index }}"
-                        >
-                          <summary class="mobile-facets__summary focus-inset">
-                            <div>
-                              <span>Size</span>
-                              <span class="mobile-facets__arrow">
-                                {{- 'icon-arrow.svg' | inline_asset_content -}}
-                              </span>
-                            </div>
-                          </summary>
-                          <div
-                            id="FacetMobile-size-grouped-{{ section.id }}"
-                            class="mobile-facets__submenu gradient"
-                          >
-                            <button
-                              class="mobile-facets__close-button link link--text focus-inset"
-                              aria-expanded="true"
-                              type="button"
-                            >
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
-                              <span>Size</span>
-                            </button>
-                            <div id="size-grouped-mobile-{{ section.id }}" data-size-filter-param="{{ filter.param_name | escape }}" class="mobile-facets__list">
-                              {%- for value in filter.values -%}
-                                <div
-                                  class="facets__size-option-item"
-                                  data-size-value="{{ value.value | escape }}"
-                                  data-size-label="{{ value.label | escape }}"
-                                  data-size-count="{{ value.count }}"
-                                  data-size-active="{% if value.active %}1{% else %}0{% endif %}"
-                                  data-size-param="{{ value.param_name | escape }}"
-                                  style="display:none;"
-                                ></div>
-                              {%- endfor -%}
-                            </div>
-                            <div class="mobile-facets__footer gradient">
-                              <facet-remove class="mobile-facets__clear-wrapper">
-                                <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
-                                  {{- 'products.facets.clear' | t -}}
-                                </a>
-                              </facet-remove>
-                              <button
-                                type="button"
-                                class="button button--primary"
-                                onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
-                              >
-                                {{ 'products.facets.apply' | t }}
-                              </button>
-                            </div>
-                          </div>
-                        </details>
-                        {% continue %}
-                      {%- endif -%}
-
-                      {% comment %} Brand (vendor) filter with search box (mobile) {% endcomment %}
-                      {%- if filter.param_name == 'filter.p.vendor' -%}
-                        <details
-                          id="Details-Mobile-brand-search-{{ section.id }}"
-                          class="mobile-facets__details js-filter"
-                          data-index="mobile-{{ forloop.index }}"
-                        >
-                          <summary class="mobile-facets__summary focus-inset">
-                            <div>
-                              <span>{{ filter.label | escape }}</span>
-                              <span class="mobile-facets__arrow">
-                                {{- 'icon-arrow.svg' | inline_asset_content -}}
-                              </span>
-                            </div>
-                          </summary>
-                          <div
-                            id="FacetMobile-brand-{{ section.id }}"
-                            class="mobile-facets__submenu gradient"
-                          >
-                            <button
-                              class="mobile-facets__close-button link link--text focus-inset"
-                              aria-expanded="true"
-                              type="button"
-                            >
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
-                              <span>{{ filter.label | escape }}</span>
-                            </button>
-                            <div style="padding: 0.8rem 1.5rem;">
-                              <input
-                                type="text"
-                                id="BrandSearchMobile-{{ section.id }}"
-                                class="brand-search-input"
-                                placeholder="Search brands..."
-                                style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid rgba(var(--color-foreground), 0.15); border-radius: 0; font-size: 1.3rem; font-family: inherit; background: transparent;"
-                                autocomplete="off"
-                              >
-                            </div>
-                            <ul
-                              id="BrandListMobile-{{ section.id }}"
-                              class="{{ visual_layout_class }} mobile-facets__list list-unstyled"
-                              role="list"
-                            >
-                              {%- liquid
-                                assign sorted_values = filter.values
-                                if filter.operator == 'AND'
-                                  assign active_filter_values = filter.values | where: 'active', true
-                                  assign inactive_filter_values = filter.values | where: 'active', false
-                                  assign sorted_values = active_filter_values | concat: inactive_filter_values
-                                endif
-                              -%}
-                              {%- for value in sorted_values -%}
-                                {% liquid
-                                  assign input_id = 'Filter-brand-mobile-' | append: forloop.index | append: '-' | append: section.id
-                                  assign is_disabled = false
-                                  if value.count == 0 and value.active == false
-                                    assign is_disabled = true
-                                  endif
-                                %}
-                                <li class="list-menu__item facets__item brand-filter-item" data-brand-name="{{ value.label | downcase | escape }}">
-                                  <label for="{{ input_id }}" class="facets__label mobile-facets__label facet-checkbox{% if is_disabled %} disabled{% endif %}{% if value.active %} active{% endif %}">
-                                    <input
-                                      class="mobile-facets__checkbox"
-                                      type="checkbox"
-                                      name="{{ value.param_name }}"
-                                      value="{{ value.value }}"
-                                      id="{{ input_id }}"
-                                      {% if value.active %}checked{% endif %}
-                                      {% if is_disabled %}disabled{% endif %}
-                                    >
-                                    <span class="mobile-facets__highlight"></span>
-                                    {{- 'square.svg' | inline_asset_content -}}
-                                    {{- 'icon-checkmark.svg' | inline_asset_content -}}
-                                    <span class="facet-checkbox__text" aria-hidden="true">
-                                      <span class="facet-checkbox__text-label">{{ value.label | escape }}</span>&nbsp;({{ value.count }})
-                                    </span>
-                                  </label>
-                                </li>
-                              {%- endfor -%}
-                            </ul>
-                            <div class="mobile-facets__footer gradient">
-                              <facet-remove class="mobile-facets__clear-wrapper">
-                                <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
-                                  {{- 'products.facets.clear' | t -}}
-                                </a>
-                              </facet-remove>
-                              <button
-                                type="button"
-                                class="button button--primary"
-                                onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
-                              >
-                                {{ 'products.facets.apply' | t }}
-                              </button>
-                            </div>
-                          </div>
-                        </details>
-                        {% continue %}
-                      {%- endif -%}
-
                       <details
                         id="Details-Mobile-{{ filter.param_name | escape }}-{{ section.id }}"
                         class="mobile-facets__details js-filter"
@@ -1287,55 +714,6 @@
                       </details>
                   {% endcase %}
                 {%- endfor -%}
-
-                {% comment %} Mobile keyword search - DISABLED for now, see TODO
-                <details
-                  id="Details-Mobile-keyword-search-{{ section.id }}"
-                  class="mobile-facets__details js-filter"
-                  data-index="mobile-keyword"
-                >
-                  <summary class="mobile-facets__summary focus-inset">
-                    <div>
-                      <span>Filter by Keyword</span>
-                      <span class="mobile-facets__arrow">
-                        {{- 'icon-arrow.svg' | inline_asset_content -}}
-                      </span>
-                    </div>
-                  </summary>
-                  <div
-                    id="FacetMobile-keyword-{{ section.id }}"
-                    class="mobile-facets__submenu gradient"
-                  >
-                    <button
-                      class="mobile-facets__close-button link link--text focus-inset"
-                      aria-expanded="true"
-                      type="button"
-                    >
-                      {{- 'icon-arrow.svg' | inline_asset_content -}}
-                      <span>Filter by Keyword</span>
-                    </button>
-                    <div style="padding: 1rem 2.5rem;">
-                      <input
-                        type="text"
-                        id="KeywordSearchMobile-{{ section.id }}"
-                        class="keyword-search-input"
-                        placeholder="Search products..."
-                        style="width: 100%; padding: 0.8rem 1rem; border: 1px solid rgba(var(--color-foreground), 0.15); border-radius: 0; font-size: 1.4rem; font-family: inherit; background: transparent;"
-                        autocomplete="off"
-                      >
-                    </div>
-                    <div class="mobile-facets__footer">
-                      <button
-                        type="button"
-                        class="button button--primary"
-                        onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
-                      >
-                        {{ 'products.facets.apply' | t }}
-                      </button>
-                    </div>
-                  </div>
-                </details>
-                {% endcomment %}
               {%- endif -%}
 
               {%- if enable_sorting -%}
@@ -1407,27 +785,10 @@
   <div class="active-facets active-facets-mobile medium-hide large-up-hide">
     {%- for filter in results.filters -%}
       {%- for value in filter.active_values -%}
-        {%- liquid
-          assign _pill_label = filter.label | escape
-          assign _pill_value = value.label | escape
-          assign _pill_hidden = false
-          assign _val_lower = value.label | downcase
-          if _val_lower contains 'store:'
-            assign _pill_hidden = true
-          elsif _val_lower contains 'subcategory:'
-            assign _pill_label = 'Category'
-            assign _pill_value = value.label | remove: 'subcategory:' | strip
-          elsif _val_lower contains 'size_'
-            assign _pill_label = 'Size'
-            assign _size_parts = value.label | split: ':'
-            assign _pill_value = _size_parts | last | strip
-          endif
-        -%}
-        {%- unless _pill_hidden -%}
         <facet-remove>
           <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
             <span class="active-facets__button-inner button button--tertiary">
-              {{ _pill_label }}: {{ _pill_value }}
+              {{ filter.label | escape }}: {{ value.label | escape }}
               <span class="svg-wrapper">
                 {{- 'icon-close-small.svg' | inline_asset_content -}}
               </span>
@@ -1435,7 +796,6 @@
             </span>
           </a>
         </facet-remove>
-        {%- endunless -%}
       {%- endfor -%}
 
       {%- if filter.type == 'price_range' -%}
@@ -1534,27 +894,10 @@
         <div class="active-facets active-facets-desktop">
           {%- for filter in results.filters -%}
             {%- for value in filter.active_values -%}
-              {%- liquid
-                assign _pill_label = filter.label | escape
-                assign _pill_value = value.label | escape
-                assign _pill_hidden = false
-                assign _val_lower = value.label | downcase
-                if _val_lower contains 'store:'
-                  assign _pill_hidden = true
-                elsif _val_lower contains 'subcategory:'
-                  assign _pill_label = 'Category'
-                  assign _pill_value = value.label | remove: 'subcategory:' | strip
-                elsif _val_lower contains 'size_'
-                  assign _pill_label = 'Size'
-                  assign _size_parts = value.label | split: ':'
-                  assign _pill_value = _size_parts | last | strip
-                endif
-              -%}
-              {%- unless _pill_hidden -%}
               <facet-remove>
                 <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                   <span class="active-facets__button-inner button button--tertiary">
-                    {{ _pill_label }}: {{ _pill_value }}
+                    {{ filter.label | escape }}: {{ value.label | escape }}
                     <span class="svg-wrapper">
                       {{- 'icon-close-small.svg' | inline_asset_content -}}
                     </span>
@@ -1562,7 +905,6 @@
                   </span>
                 </a>
               </facet-remove>
-              {%- endunless -%}
             {%- endfor -%}
 
             {%- if filter.type == 'price_range' -%}
@@ -1593,434 +935,3 @@
     </facet-filters-form>
   {%- endif -%}
 </div>
-
-{% comment %} Subcategory hierarchy grouping script (Approach B) {% endcomment %}
-<script>
-  (function() {
-    var CATEGORY_ORDER = ['Tops', 'Bottoms', 'Outwear', 'Shoes', 'Accessory', 'Tailoring', 'Others'];
-    var CAT_SUBS = {
-      'Tops': ['Long Sleeve T-Shirts','Polos','Shirts (Button Ups)','Short Sleeve T-Shirts','Sweaters & Knitwear','Sweatshirts & Hoodies','Tank Tops & Sleeveless'],
-      'Bottoms': ['Casual Pants','Cropped Pants','Denim','Leggings','Shorts','Sweatpants & Joggers'],
-      'Outwear': ['Bombers','Denim Jackets','Heavy Coats','Leather Jackets','Light Jackets','Parkas','Vests'],
-      'Shoes': ['Boots','Casual Leather Shoes','Hi-Top Sneakers','Low-Top Sneakers','Sandals','Slip Ons'],
-      'Accessory': ['Bags & Luggage','Belts','Glasses','Gloves & Scarves','Hats','Jewelry & Watches','Miscellaneous','Periodicals','Sunglasses','Wallets'],
-      'Tailoring': ['Suits'],
-      'Others': []
-    };
-    var TAG_PARAM = 'filter.p.tag';
-
-    function getActiveTags() {
-      var params = new URLSearchParams(window.location.search);
-      return params.getAll(TAG_PARAM);
-    }
-
-    function buildHierarchy(container) {
-      if (!container) return;
-      var isMobile = container.id.indexOf('mobile') !== -1;
-
-      /* Collect counts from Liquid-rendered hidden items */
-      var countMap = {};
-      container.querySelectorAll('.facets__subcategory-item').forEach(function(item) {
-        var label = item.getAttribute('data-subcategory-label');
-        var countEl = item.querySelector('.facet-checkbox__text');
-        if (countEl) {
-          var m = countEl.textContent.match(/\((\d+)\)/);
-          if (m) countMap[label] = parseInt(m[1], 10);
-        }
-      });
-      /* Clear container */
-      container.innerHTML = '';
-
-      var activeTags = getActiveTags();
-
-      CATEGORY_ORDER.forEach(function(cat) {
-        var subs = CAT_SUBS[cat];
-        if (!subs || subs.length === 0) return;
-
-        /* Check if any sub in this category has count > 0 or is active */
-        var catTotal = 0;
-        var hasActive = false;
-        subs.forEach(function(sub) {
-          var c = countMap[sub] || 0;
-          catTotal += c;
-          if (activeTags.indexOf('subcategory:' + sub) !== -1) hasActive = true;
-        });
-
-        /* Check if ALL subs in this category are active */
-        var allActive = subs.length > 0 && subs.every(function(sub) {
-          return activeTags.indexOf('subcategory:' + sub) !== -1;
-        });
-
-        var details = document.createElement('details');
-        details.className = 'facets__subcategory-group';
-        if (hasActive) details.setAttribute('open', '');
-
-        var summary = document.createElement('summary');
-        summary.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;cursor:pointer;font-size:1.4rem;font-weight:normal;';
-        summary.innerHTML = '<span>' + cat + ' (' + catTotal + ')</span><span class="facets__subcategory-caret"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>';
-
-        var content = document.createElement('div');
-        content.className = 'facets__subcategory-list';
-        content.style.paddingLeft = '0.8rem';
-
-        /* "All [Category]" option to select/deselect all subcategories */
-        (function(catSubs, catName, catTotalCount) {
-          var allDiv = document.createElement('div');
-          allDiv.style.padding = '0.1rem 0';
-          var allLabel = document.createElement('label');
-          allLabel.className = 'facets__label facet-checkbox' + (allActive ? ' active' : '');
-          allLabel.style.cssText = 'display:flex;align-items:center;gap:0.6rem;cursor:pointer;';
-          var allCheckbox = document.createElement('input');
-          allCheckbox.type = 'checkbox';
-          allCheckbox.checked = allActive;
-          allCheckbox.style.cssText = 'position:absolute;opacity:0;width:0;height:0;';
-          var allSvgSquare = document.createElement('span');
-          allSvgSquare.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="15" height="15" rx="1"/></svg>';
-          allSvgSquare.style.cssText = 'flex-shrink:0;display:inline-flex;';
-          var allSvgCheck = document.createElement('span');
-          allSvgCheck.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 8 7 12 13 4"/></svg>';
-          allSvgCheck.style.cssText = 'flex-shrink:0;display:' + (allActive ? 'inline-flex' : 'none') + ';margin-left:-22px;';
-          var allText = document.createElement('span');
-          allText.className = 'facet-checkbox__text';
-          allText.innerHTML = '<span class="facet-checkbox__text-label">All ' + catName + '</span>&nbsp;(' + catTotalCount + ')';
-          allCheckbox.addEventListener('change', function() {
-            var url = new URL(window.location);
-            if (this.checked) {
-              catSubs.forEach(function(sub) {
-                var tv = 'subcategory:' + sub;
-                var existing = url.searchParams.getAll(TAG_PARAM);
-                if (existing.indexOf(tv) === -1) url.searchParams.append(TAG_PARAM, tv);
-              });
-            } else {
-              var removeSet = {};
-              catSubs.forEach(function(sub) { removeSet['subcategory:' + sub] = true; });
-              var newParams = new URLSearchParams();
-              url.searchParams.forEach(function(v, k) {
-                if (!(k === TAG_PARAM && removeSet[v])) newParams.append(k, v);
-              });
-              url.search = newParams.toString();
-            }
-            window.location.href = url.toString();
-          });
-          allLabel.appendChild(allCheckbox);
-          allLabel.appendChild(allSvgSquare);
-          allLabel.appendChild(allSvgCheck);
-          allLabel.appendChild(allText);
-          allDiv.appendChild(allLabel);
-          content.appendChild(allDiv);
-        })(subs, cat, catTotal);
-
-        subs.forEach(function(sub) {
-          var tagValue = 'subcategory:' + sub;
-          var isActive = activeTags.indexOf(tagValue) !== -1;
-          var count = countMap[sub] || 0;
-
-          var div = document.createElement('div');
-          div.style.padding = '0.1rem 0';
-
-          var label = document.createElement('label');
-          label.className = 'facets__label facet-checkbox' + (isActive ? ' active' : '');
-          label.style.cssText = 'display:flex;align-items:center;gap:0.6rem;cursor:pointer;';
-
-          var checkbox = document.createElement('input');
-          checkbox.type = 'checkbox';
-          checkbox.checked = isActive;
-          checkbox.style.cssText = 'position:absolute;opacity:0;width:0;height:0;';
-          checkbox.setAttribute('data-tag-value', tagValue);
-
-          /* Custom checkbox visual (square + checkmark) */
-          var svgSquare = document.createElement('span');
-          svgSquare.className = 'facets__subcategory-square';
-          svgSquare.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="15" height="15" rx="1"/></svg>';
-          svgSquare.style.cssText = 'flex-shrink:0;display:inline-flex;';
-
-          var svgCheck = document.createElement('span');
-          svgCheck.className = 'facets__subcategory-check';
-          svgCheck.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 8 7 12 13 4"/></svg>';
-          svgCheck.style.cssText = 'flex-shrink:0;display:' + (isActive ? 'inline-flex' : 'none') + ';margin-left:-22px;';
-
-          var text = document.createElement('span');
-          text.className = 'facet-checkbox__text';
-          text.innerHTML = '<span class="facet-checkbox__text-label">' + sub + '</span>&nbsp;(' + count + ')';
-
-          checkbox.addEventListener('change', function() {
-            var url = new URL(window.location);
-            var tv = this.getAttribute('data-tag-value');
-            if (this.checked) {
-              url.searchParams.append(TAG_PARAM, tv);
-            } else {
-              var newParams = new URLSearchParams();
-              url.searchParams.forEach(function(v, k) {
-                if (!(k === TAG_PARAM && v === tv)) newParams.append(k, v);
-              });
-              url.search = newParams.toString();
-            }
-            window.location.href = url.toString();
-          });
-
-          label.appendChild(checkbox);
-          label.appendChild(svgSquare);
-          label.appendChild(svgCheck);
-          label.appendChild(text);
-          div.appendChild(label);
-          content.appendChild(div);
-        });
-
-        details.appendChild(summary);
-        details.appendChild(content);
-        container.appendChild(details);
-      });
-    }
-
-    /* ===== Size grouped builder (variant option) ===== */
-    var SIZE_GROUPS = {
-      'Tops': ['XXS','XS','S','M','L','XL','XXL','2XL','3XL'],
-      'Outerwear': ['XXS','XS','S','M','L','XL','XXL','2XL','3XL'],
-      'Bottoms': ['26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44'],
-      'Footwear': ['3','3.5','4','4.5','5','5.5','6','6.5','7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','12.5','13','14','15'],
-      'Tailoring': ['34S','34R','36S','36R','38S','38R','38L','40S','40R','40L','42S','42R','42L','44S','44R','44L','46S','46R','46L','48S','48R','48L','50S','50R','50L','52S','52R','52L','54R','54L','S','M','L'],
-      'Accessories': ['ONE SIZE']
-    };
-    var SIZE_GROUP_ORDER = ['Tops', 'Outerwear', 'Bottoms', 'Footwear', 'Tailoring', 'Accessories'];
-
-    function classifySize(val) {
-      var v = val.toUpperCase();
-      /* Footwear: numeric with possible .5 in footwear range */
-      var num = parseFloat(v);
-      if (!isNaN(num) && v.match(/^\d+\.?\d*$/)) {
-        if (num >= 3 && num <= 15 && (v.indexOf('.5') !== -1 || num <= 15)) {
-          /* Could be footwear or bottoms - check range */
-          if (num <= 15 && (num < 26)) return 'Footwear';
-        }
-        if (num >= 26 && num <= 44) return 'Bottoms';
-      }
-      /* Tailoring: number + S/R/L like 38R, 42L */
-      if (v.match(/^\d{2}[SRL]$/)) return 'Tailoring';
-      /* ONE SIZE */
-      if (v === 'ONE SIZE') return 'Accessories';
-      /* Letter sizes: could be Tops or Outerwear - default to Tops */
-      if (['XXS','XS','S','M','L','XL','XXL','2XL','3XL','XXXL'].indexOf(v) !== -1) return 'Tops';
-      return null;
-    }
-
-    function buildSizeGrouped(container) {
-      if (!container) return;
-      var filterParam = container.getAttribute('data-size-filter-param');
-      /* Collect data from hidden items */
-      var items = [];
-      container.querySelectorAll('.facets__size-option-item').forEach(function(el) {
-        items.push({
-          value: el.getAttribute('data-size-value'),
-          label: el.getAttribute('data-size-label'),
-          count: parseInt(el.getAttribute('data-size-count'), 10) || 0,
-          active: el.getAttribute('data-size-active') === '1',
-          param: el.getAttribute('data-size-param')
-        });
-      });
-      container.innerHTML = '';
-
-      /* Group items by size category */
-      var groups = {};
-      SIZE_GROUP_ORDER.forEach(function(g) { groups[g] = []; });
-      var ungrouped = [];
-
-      items.forEach(function(item) {
-        var group = classifySize(item.label);
-        if (group && groups[group]) {
-          groups[group].push(item);
-        } else {
-          ungrouped.push(item);
-        }
-      });
-
-      SIZE_GROUP_ORDER.forEach(function(groupName) {
-        var groupItems = groups[groupName];
-        if (!groupItems || groupItems.length === 0) return;
-        var groupTotal = 0;
-        var hasActive = false;
-        groupItems.forEach(function(it) {
-          groupTotal += it.count;
-          if (it.active) hasActive = true;
-        });
-        if (groupTotal === 0 && !hasActive) return;
-
-        var details = document.createElement('details');
-        details.className = 'facets__subcategory-group';
-        if (hasActive) details.setAttribute('open', '');
-
-        var summary = document.createElement('summary');
-        summary.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;cursor:pointer;font-size:1.4rem;font-weight:normal;';
-        summary.innerHTML = '<span>' + groupName + '</span><span class="facets__subcategory-caret"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>';
-
-        var content = document.createElement('div');
-        content.className = 'facets__subcategory-list';
-        content.style.paddingLeft = '0.8rem';
-
-        groupItems.forEach(function(item) {
-          if (item.count === 0 && !item.active) return;
-          var div = document.createElement('div');
-          div.style.padding = '0.1rem 0';
-          var label = document.createElement('label');
-          label.className = 'facets__label facet-checkbox' + (item.active ? ' active' : '');
-          label.style.cssText = 'display:flex;align-items:center;gap:0.6rem;cursor:pointer;';
-          var cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = item.active;
-          cb.name = item.param;
-          cb.value = item.value;
-          cb.style.cssText = 'position:absolute;opacity:0;width:0;height:0;';
-          var sq = document.createElement('span');
-          sq.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="15" height="15" rx="1"/></svg>';
-          sq.style.cssText = 'flex-shrink:0;display:inline-flex;';
-          var ck = document.createElement('span');
-          ck.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 8 7 12 13 4"/></svg>';
-          ck.style.cssText = 'flex-shrink:0;display:' + (item.active ? 'inline-flex' : 'none') + ';margin-left:-22px;';
-          var txt = document.createElement('span');
-          txt.className = 'facet-checkbox__text';
-          txt.innerHTML = '<span class="facet-checkbox__text-label">' + item.label + '</span>&nbsp;(' + item.count + ')';
-          cb.addEventListener('change', function() {
-            var url = new URL(window.location);
-            if (this.checked) {
-              url.searchParams.append(filterParam, this.value);
-            } else {
-              var np = new URLSearchParams();
-              var self = this;
-              url.searchParams.forEach(function(v, k) {
-                if (!(k === filterParam && v === self.value)) np.append(k, v);
-              });
-              url.search = np.toString();
-            }
-            window.location.href = url.toString();
-          });
-          label.appendChild(cb);
-          label.appendChild(sq);
-          label.appendChild(ck);
-          label.appendChild(txt);
-          div.appendChild(label);
-          content.appendChild(div);
-        });
-
-        details.appendChild(summary);
-        details.appendChild(content);
-        container.appendChild(details);
-      });
-    }
-
-    /* Build hierarchy for desktop */
-    document.querySelectorAll('[id^="category-hierarchy-"]:not([id*="mobile"])').forEach(buildHierarchy);
-    document.querySelectorAll('[id^="category-hierarchy-mobile-"]').forEach(buildHierarchy);
-    document.querySelectorAll('[id^="size-grouped-"]:not([id*="mobile"])').forEach(buildSizeGrouped);
-    document.querySelectorAll('[id^="size-grouped-mobile-"]').forEach(buildSizeGrouped);
-
-    /* Re-run after Shopify AJAX filter updates */
-    function rebuildAll() {
-      document.querySelectorAll('[id^="category-hierarchy-"]:not([id*="mobile"])').forEach(buildHierarchy);
-      document.querySelectorAll('[id^="category-hierarchy-mobile-"]').forEach(buildHierarchy);
-      document.querySelectorAll('[id^="size-grouped-"]:not([id*="mobile"])').forEach(buildSizeGrouped);
-      document.querySelectorAll('[id^="size-grouped-mobile-"]').forEach(buildSizeGrouped);
-    }
-
-    /* Watch for Shopify's facet AJAX updates via FacetFiltersForm renderPage */
-    var facetsWrapper = document.getElementById('FacetsWrapperDesktop');
-    if (facetsWrapper) {
-      new MutationObserver(function(mutations) {
-        var needsRebuild = false;
-        mutations.forEach(function(m) {
-          if (m.type === 'childList' && m.addedNodes.length > 0) {
-            m.addedNodes.forEach(function(node) {
-              if (node.nodeType === 1 && (node.querySelector && (node.querySelector('[id^="category-hierarchy-"]') || node.querySelector('[id^="size-grouped-"]')))) {
-                needsRebuild = true;
-              }
-              if (node.id && (node.id.indexOf('category-hierarchy-') === 0 || node.id.indexOf('size-grouped-') === 0)) {
-                needsRebuild = true;
-              }
-            });
-          }
-        });
-        if (needsRebuild) rebuildAll();
-      }).observe(facetsWrapper, { childList: true, subtree: true });
-    }
-
-    /* Also watch the main product grid area for Shopify's full section re-render */
-    var mainContent = document.getElementById('ProductGridContainer') || document.getElementById('main-collection-product-grid');
-    if (mainContent) {
-      new MutationObserver(function() {
-        /* Check if hierarchy containers exist but are empty (need rebuild) */
-        var containers = document.querySelectorAll('[id^="category-hierarchy-"]:not([id*="mobile"])');
-        containers.forEach(function(c) {
-          if (c && c.querySelectorAll('.facets__subcategory-group').length === 0) {
-            rebuildAll();
-          }
-        });
-      }).observe(mainContent, { childList: true, subtree: true });
-    }
-
-    /* Fallback: listen for Shopify's custom render events */
-    document.addEventListener('shopify:section:load', rebuildAll);
-    /* Intercept history state changes (Shopify uses replaceState for AJAX filtering) */
-    var origReplaceState = history.replaceState;
-    history.replaceState = function() {
-      origReplaceState.apply(this, arguments);
-      setTimeout(rebuildAll, 300);
-    };
-    var origPushState = history.pushState;
-    history.pushState = function() {
-      origPushState.apply(this, arguments);
-      setTimeout(rebuildAll, 300);
-    };
-    window.addEventListener('popstate', function() { setTimeout(rebuildAll, 300); });
-  })();
-</script>
-
-<script>
-  /* Brand search filter */
-  (function() {
-    /* Use event delegation on document to survive Shopify DOM re-renders */
-    document.addEventListener('keyup', function(e) {
-      var target = e.target;
-      if (!target || !target.classList.contains('brand-search-input')) return;
-
-      var query = target.value.toLowerCase().trim();
-      /* Find the closest brand list (sibling ul) */
-      var container = target.closest('.facets-wrap-vertical, .mobile-facets__submenu');
-      if (!container) return;
-      var items = container.querySelectorAll('.brand-filter-item');
-      items.forEach(function(item) {
-        var name = item.getAttribute('data-brand-name') || '';
-        item.style.display = (!query || name.indexOf(query) !== -1) ? '' : 'none';
-      });
-    });
-
-    /* Also handle paste and clear */
-    document.addEventListener('input', function(e) {
-      var target = e.target;
-      if (!target || !target.classList.contains('brand-search-input')) return;
-      /* Stop Shopify's FacetFiltersForm from intercepting */
-      e.stopPropagation();
-
-      var query = target.value.toLowerCase().trim();
-      var container = target.closest('.facets-wrap-vertical, .mobile-facets__submenu');
-      if (!container) return;
-      var items = container.querySelectorAll('.brand-filter-item');
-      items.forEach(function(item) {
-        var name = item.getAttribute('data-brand-name') || '';
-        item.style.display = (!query || name.indexOf(query) !== -1) ? '' : 'none';
-      });
-    }, true);
-
-    /* Prevent brand search input from triggering Shopify form submission */
-    document.addEventListener('change', function(e) {
-      if (e.target && e.target.classList.contains('brand-search-input')) {
-        e.stopPropagation();
-      }
-    }, true);
-  })();
-</script>
-
-{% comment %} Keyword filter JS - DISABLED for now, see TODO
-<script>
-  (function() {
-    // keyword filter code disabled
-  })();
-</script>
-{% endcomment %}

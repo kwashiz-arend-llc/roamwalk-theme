@@ -93,7 +93,14 @@
                 class="full-unstyled-link"
               >
                 {%- if card_collection.title != blank -%}
-                  {{- card_collection.title | escape -}}
+                  {%- assign _display_title = card_collection.title | escape -%}
+                  {%- assign _prefixes = 'RINKAN ,HeraDo ,is enough ' | split: ',' -%}
+                  {%- for _prefix in _prefixes -%}
+                    {%- if _display_title contains _prefix -%}
+                      {%- assign _display_title = _display_title | remove_first: _prefix -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {{- _display_title -}}
                 {%- else -%}
                   {{ 'onboarding.collection_title' | t }}
                 {%- endif -%}
@@ -129,7 +136,14 @@
               class="full-unstyled-link"
             >
               {%- if card_collection.title != blank -%}
-                {{- card_collection.title | escape -}}
+                {%- assign _display_title = card_collection.title | escape -%}
+                {%- assign _prefixes = 'RINKAN ,HeraDo ,is enough ' | split: ',' -%}
+                {%- for _prefix in _prefixes -%}
+                  {%- if _display_title contains _prefix -%}
+                    {%- assign _display_title = _display_title | remove_first: _prefix -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {{- _display_title -}}
               {%- else -%}
                 {{ 'onboarding.collection_title' | t }}
               {%- endif -%}
