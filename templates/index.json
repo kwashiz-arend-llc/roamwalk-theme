@@ -9,6 +9,96 @@
  */
 {
   "sections": {
+    "slideshow_CrfKPm": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_diCB8J": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Harajuku Heat</strong>",
+            "heading_size": "h0",
+            "subheading": "UNDERCOVER, BAPE, GOODENOUGH +MORE",
+            "button_label": "SHOW NOW",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_hEYeFr": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Trending Hoodies</strong>",
+            "heading_size": "h0",
+            "subheading": "SUPREME x MARGIELA, VETEMENTS + MORE",
+            "button_label": "SHOP NOW",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": ""
+          }
+        },
+        "slide_HHgNkq": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Deals S/S 26'</strong>",
+            "heading_size": "h0",
+            "subheading": "LIVE NOW",
+            "button_label": "SHOP NOW",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_X7NYPM": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "heading": "<strong>What's ROAMWALK?</strong>",
+            "heading_size": "h0",
+            "subheading": "XXXXX",
+            "button_label": "SHOP NOW",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        }
+      },
+      "block_order": [
+        "slide_diCB8J",
+        "slide_hEYeFr",
+        "slide_HHgNkq",
+        "slide_X7NYPM"
+      ],
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "slider_visual": "dots",
+        "auto_rotate": false,
+        "change_slides_speed": 3,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
     "slideshow_96fG33": {
       "type": "slideshow",
       "blocks": {
@@ -95,6 +185,7 @@
         "slide_TMkyT8",
         "slide_MXYKNz"
       ],
+      "disabled": true,
       "name": "t:sections.slideshow.presets.name",
       "settings": {
         "layout": "full_bleed",
@@ -113,12 +204,12 @@
       "settings": {
         "collection": "new-arrivals",
         "products_to_show": 8,
-        "title": "<strong>New Arrivals</strong>",
+        "title": "<strong>Daily Picks for You</strong>",
         "heading_size": "h1",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "columns_desktop": 4,
+        "columns_desktop": 6,
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
@@ -138,6 +229,7 @@
     },
     "featured_collection_LxCXFw": {
       "type": "featured-collection",
+      "disabled": true,
       "name": "Pickup for You",
       "settings": {
         "collection": "pickup-for-you",
@@ -163,6 +255,83 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 0
+      }
+    },
+    "collage_cxnwh3": {
+      "type": "collage",
+      "blocks": {
+        "image_4M4diE": {
+          "type": "image",
+          "settings": {}
+        },
+        "product_iXcqn3": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "second_image": false
+          }
+        },
+        "collection_6weWeA": {
+          "type": "collection",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_4M4diE",
+        "product_iXcqn3",
+        "collection_6weWeA"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "desktop_layout": "right",
+        "mobile_layout": "column",
+        "card_styles": "product-card-wrapper",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collage_KE8qjG": {
+      "type": "collage",
+      "blocks": {
+        "image_AqhKxG": {
+          "type": "image",
+          "settings": {}
+        },
+        "product_Ha8UKC": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "second_image": false
+          }
+        },
+        "collection_9Up8Ry": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_AqhKxG",
+        "product_Ha8UKC",
+        "collection_9Up8Ry"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "heading": "<strong>Our Store: HeralDo & RINKAN</strong>",
+        "heading_size": "h1",
+        "desktop_layout": "left",
+        "mobile_layout": "column",
+        "card_styles": "product-card-wrapper",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "rich_text_TrendVA": {
@@ -198,6 +367,7 @@
         "text_TrendVA",
         "button_TrendVA"
       ],
+      "disabled": true,
       "name": "Pickup for You View All",
       "settings": {
         "desktop_content_position": "center",
@@ -272,6 +442,7 @@
         "featured_collection_rEMWbf",
         "featured_collection_kywH4z"
       ],
+      "disabled": true,
       "name": "Most Favorite Stores",
       "settings": {
         "title": "<strong>Most Favorite Stores</strong>",
@@ -319,6 +490,7 @@
         "text_XDdLpb",
         "button_XCTnYA"
       ],
+      "disabled": true,
       "name": "Most Favorite Stores View All",
       "settings": {
         "desktop_content_position": "center",
@@ -408,7 +580,7 @@
       "name": "Pickup Brands",
       "settings": {
         "title": "<strong>Pickup Brands</strong>",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_ratio": "square",
         "columns_desktop": 5,
         "color_scheme": "",
@@ -452,6 +624,7 @@
         "text_Xkxkr9",
         "button_gYLJT8"
       ],
+      "disabled": true,
       "name": "Pickup Brands View All",
       "settings": {
         "desktop_content_position": "center",
@@ -495,6 +668,7 @@
         "text_g7FQpk",
         "button_VQ4cEp"
       ],
+      "disabled": true,
       "name": "What's ROAMWALK",
       "settings": {
         "desktop_content_position": "center",
@@ -538,6 +712,7 @@
         "text_pbnr3E",
         "button_6mPqTV"
       ],
+      "disabled": true,
       "name": "Shipping Policy",
       "settings": {
         "desktop_content_position": "center",
@@ -547,12 +722,77 @@
         "padding_top": 40,
         "padding_bottom": 40
       }
+    },
+    "collection_list_tYGQ6X": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_t6LrLc": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "tops"
+          }
+        },
+        "featured_collection_fPyCaY": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bottoms"
+          }
+        },
+        "featured_collection_k3XgQq": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "outerwear"
+          }
+        },
+        "featured_collection_yfKdQw": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "shoes"
+          }
+        },
+        "featured_collection_LkMLAj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "accessories"
+          }
+        },
+        "featured_collection_ii4Fgk": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "tailoring"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_t6LrLc",
+        "featured_collection_fPyCaY",
+        "featured_collection_k3XgQq",
+        "featured_collection_yfKdQw",
+        "featured_collection_LkMLAj",
+        "featured_collection_ii4Fgk"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "<strong>Shop Menswear</strong>",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 6,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
+    "slideshow_CrfKPm",
     "slideshow_96fG33",
     "featured_collection_NewArr",
     "featured_collection_LxCXFw",
+    "collage_cxnwh3",
+    "collage_KE8qjG",
     "rich_text_TrendVA",
     "featured_collection_9NT9PH",
     "collection_list_8iDFfm",
@@ -560,6 +800,7 @@
     "collection_list_p6gy6e",
     "rich_text_yVEbdA",
     "rich_text_i8HnYi",
-    "rich_text_6JicQ7"
+    "rich_text_6JicQ7",
+    "collection_list_tYGQ6X"
   ]
 }
