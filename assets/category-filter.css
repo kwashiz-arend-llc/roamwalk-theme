@@ -1,0 +1,47 @@
+/* Category filter grouping styles */
+.facets__subcategory-group {
+  border: none;
+  margin-bottom: 0.2rem;
+}
+
+.facets__subcategory-group > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.6rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.facets__subcategory-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.facets__subcategory-group > summary::marker {
+  display: none;
+}
+
+.facets__subcategory-caret {
+  transition: transform 0.2s ease;
+}
+
+.facets__subcategory-caret svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.facets__subcategory-group[open] > summary .facets__subcategory-caret {
+  transform: rotate(180deg);
+}
+
+.facets__subcategory-list {
+  padding-bottom: 0.4rem;
+  padding-left: 0;
+}
+
+/* Close all filter groups by default */
+.facets__disclosure[open] {
+  /* Keep open attribute but let JS handle */
+}

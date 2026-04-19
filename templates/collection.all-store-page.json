@@ -42,40 +42,10 @@
     "collection_list_TAnQXj": {
       "type": "collection-list",
       "blocks": {
-        "featured_collection_8frHKN": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "roamwalk"
-          }
-        },
-        "featured_collection_Rnk01": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "rinkan"
-          }
-        },
-        "featured_collection_brrBgf": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "is-enough"
-          }
-        },
-        "featured_collection_bq9UTg": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "wyst"
-          }
-        },
         "featured_collection_AVetLF": {
           "type": "featured_collection",
           "settings": {
             "collection": "enclopedia"
-          }
-        },
-        "featured_collection_WJeGpq": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "paradigm-chef-douevre-h"
           }
         },
         "featured_collection_jbAViU": {
@@ -84,22 +54,59 @@
             "collection": "heraldo"
           }
         },
+        "featured_collection_brrBgf": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "is-enough"
+          }
+        },
+        "featured_collection_zCJE4j": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "kasacolle"
+          }
+        },
+        "featured_collection_WJeGpq": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "paradigm-chef-douevre-h"
+          }
+        },
+        "featured_collection_Rnk01": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "rinkan"
+          }
+        },
         "featured_collection_9wwrGj": {
           "type": "featured_collection",
           "settings": {
             "collection": "rick"
           }
+        },
+        "featured_collection_8frHKN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "roamwalk"
+          }
+        },
+        "featured_collection_bq9UTg": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "wyst"
+          }
         }
       },
       "block_order": [
-        "featured_collection_8frHKN",
-        "featured_collection_Rnk01",
-        "featured_collection_brrBgf",
-        "featured_collection_bq9UTg",
         "featured_collection_AVetLF",
-        "featured_collection_WJeGpq",
         "featured_collection_jbAViU",
-        "featured_collection_9wwrGj"
+        "featured_collection_brrBgf",
+        "featured_collection_zCJE4j",
+        "featured_collection_WJeGpq",
+        "featured_collection_Rnk01",
+        "featured_collection_9wwrGj",
+        "featured_collection_8frHKN",
+        "featured_collection_bq9UTg"
       ],
       "name": "t:sections.collection-list.presets.name",
       "settings": {
