@@ -2,6 +2,8 @@
 .facets__subcategory-group {
   border: none;
   margin-bottom: 0.2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 
 .facets__subcategory-group > summary {

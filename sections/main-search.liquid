@@ -1,13 +1,15 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'category-filter.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'category-filter.js' | asset_url }}" defer="defer"></script>
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-search.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
   {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+  {{ 'category-filter.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'category-filter.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'size-filter.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'keyword-filter.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
 {% if section.settings.image_shape == 'blob' %}
@@ -205,6 +207,63 @@
           </form>
         </facet-filters-form>
       {%- endif -%}
+
+      {% comment %} ── Mobile sticky sort bar (search) ── {% endcomment %}
+      {%- if section.settings.filter_type == 'vertical' and search.filters != empty -%}
+        <div class="medium-hide large-up-hide" id="MobileStickyBar" style="position:sticky;top:var(--header-height, 60px);z-index:2;background:#fff;transition:top 0.15s ease,box-shadow 0.15s ease;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0.8rem 1.5rem;border-bottom:1px solid #e5e5e5;">
+            <span id="ProductCountMobileStickyBar" style="font-weight:700;font-size:1.4rem;white-space:nowrap;">
+              {{ search.results_count }} results
+            </span>
+            <button type="button" id="MobileStickyFilterBtn" style="background:#000;color:#fff;padding:8px 20px;font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;border:none;cursor:pointer;">
+              FILTER
+            </button>
+          </div>
+        </div>
+        <script>
+          (function() {
+            var btn = document.getElementById('MobileStickyFilterBtn');
+            if (!btn) return;
+            btn.addEventListener('click', function() {
+              var summary = document.querySelector('.mobile-facets__wrapper .mobile-facets__open-wrapper');
+              if (summary) summary.click();
+            });
+            var bar = document.getElementById('MobileStickyBar');
+            if (!bar) return;
+            var stickyHeader = document.querySelector('sticky-header');
+            var headerEl = stickyHeader ? stickyHeader.querySelector('.section-header') || stickyHeader : null;
+            function updateMobileBar() {
+              var menuOpen = document.querySelector('.menu-open') || document.body.classList.contains('overflow-hidden-mobile');
+              if (menuOpen) {
+                bar.style.visibility = 'hidden';
+                bar.style.pointerEvents = 'none';
+                return;
+              } else {
+                bar.style.visibility = '';
+                bar.style.pointerEvents = '';
+              }
+              if (!headerEl) { bar.style.top = '0px'; return; }
+              var headerBottom = headerEl.getBoundingClientRect().bottom;
+              var topVal = Math.max(0, headerBottom);
+              bar.style.top = topVal + 'px';
+              var rect = bar.getBoundingClientRect();
+              bar.style.boxShadow = (rect.top <= topVal + 2) ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+            }
+            window.addEventListener('scroll', updateMobileBar, { passive: true });
+            window.addEventListener('resize', updateMobileBar, { passive: true });
+            if (stickyHeader) {
+              new MutationObserver(updateMobileBar).observe(stickyHeader, { attributes: true, attributeFilter: ['class'] });
+            }
+            new MutationObserver(updateMobileBar).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            var headerSection = document.querySelector('.section-header');
+            if (headerSection) {
+              new MutationObserver(updateMobileBar).observe(headerSection, { attributes: true, attributeFilter: ['class'] });
+            }
+            updateMobileBar();
+          })();
+        </script>
+      {%- endif -%}
+
       <div
         {% if section.settings.filter_type == 'vertical' %}
           class="facets-vertical page-width"

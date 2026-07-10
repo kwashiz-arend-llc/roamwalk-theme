@@ -128,6 +128,8 @@
   padding: 1rem;
   width: 100%;
   flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .card__content--auto-margins {
@@ -137,6 +139,7 @@
 .card__information {
   grid-row-start: 2;
   padding: 1.3rem 1rem;
+  overflow: hidden;
 }
 
 .card:not(.ratio) > .card__content {

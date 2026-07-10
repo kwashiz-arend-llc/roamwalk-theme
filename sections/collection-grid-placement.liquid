@@ -1,0 +1,260 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  .placement-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 40px 1.5rem;
+  }
+  .placement-col {
+    min-width: 0;
+  }
+  .placement-col__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .placement-col__title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 16px 0;
+  }
+  .placement-col__image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .placement-col__image-grid a {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f5;
+  }
+  .placement-col__image-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .placement-col__image-grid a:hover img {
+    transform: scale(1.05);
+  }
+  .placement-col__image-cell {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f5;
+  }
+  .placement-col__image-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .placement-col__grid-link:hover .placement-col__image-cell img {
+    transform: scale(1.05);
+  }
+  .placement-col__overlay {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    text-decoration: none;
+  }
+  /* Right column: list style */
+  .placement-col__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .placement-col__list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+    color: inherit;
+  }
+  .placement-col__list-item:first-child {
+    padding-top: 0;
+  }
+  .placement-col__list-img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #f5f5f5;
+  }
+  .placement-col__list-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .placement-col__list-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .placement-col__list-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #000;
+    margin-top: 2px;
+  }
+  @media screen and (max-width: 989px) {
+    .placement-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .placement-col--right {
+      grid-column: 1 / -1;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .placement-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 16px 1.5rem 24px;
+    }
+  }
+</style>
+
+<div class="placement-grid">
+  {%- for block in section.blocks -%}
+    <div class="placement-col{% if block.type == 'list_column' %} placement-col--right{% endif %}" {{ block.shopify_attributes }}>
+      {%- if block.settings.subtitle != blank -%}
+        <div class="placement-col__subtitle">{{ block.settings.subtitle }}</div>
+      {%- endif -%}
+      {%- if block.settings.title != blank -%}
+        <h3 class="placement-col__title">{{ block.settings.title }}</h3>
+      {%- endif -%}
+
+      {%- if block.type == 'image_grid_column' -%}
+        {%- assign col_link = block.settings.collection_link | default: '#' -%}
+        <a href="{{ col_link }}" class="placement-col__grid-link" style="text-decoration:none; color:inherit; display:block;">
+        <div class="placement-col__image-grid">
+          {%- if block.settings.image_1 != blank -%}
+            <div class="placement-col__image-cell">
+              {{ block.settings.image_1 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- else -%}<div class="placement-col__image-cell" style="background:#eee;"></div>{%- endif -%}
+
+          {%- if block.settings.image_2 != blank -%}
+            <div class="placement-col__image-cell">
+              {{ block.settings.image_2 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- else -%}<div class="placement-col__image-cell" style="background:#eee;"></div>{%- endif -%}
+
+          {%- if block.settings.image_3 != blank -%}
+            <div class="placement-col__image-cell">
+              {{ block.settings.image_3 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- else -%}<div class="placement-col__image-cell" style="background:#ddd;"></div>{%- endif -%}
+
+          <div class="placement-col__image-cell" style="position:relative;">
+            {%- if block.settings.image_4 != blank -%}
+              {{ block.settings.image_4 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- endif -%}
+            <span class="placement-col__overlay">+ VIEW MORE</span>
+          </div>
+        </div>
+        </a>
+
+      {%- elsif block.type == 'list_column' -%}
+        <ul class="placement-col__list">
+          {%- if block.settings.collection != blank -%}
+            {%- for product in block.settings.collection.products limit: 5 -%}
+              <li>
+                <a href="{{ product.url }}" class="placement-col__list-item">
+                  {%- if product.featured_image != blank -%}
+                    {{ product.featured_image | image_url: width: 120 | image_tag: class: 'placement-col__list-img', loading: 'lazy' }}
+                  {%- else -%}
+                    <div class="placement-col__list-img"></div>
+                  {%- endif -%}
+                  <div class="placement-col__list-info">
+                    <div class="placement-col__list-name">{{ product.title }}</div>
+                    <div class="placement-col__list-price">{{ product.price | money }}</div>
+                  </div>
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        {%- if block.settings.collection != blank -%}
+          <a href="{{ block.settings.collection.url }}" style="display:block; text-align:center; margin-top:16px; font-family:'Inter',sans-serif; font-size:1.2rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;">
+            VIEW MORE →
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection Grid Placement",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "image_grid_column",
+      "name": "Image Grid Column",
+      "settings": [
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "BRANDS, BRANDS +MORE" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Collection Name" },
+        { "type": "url", "id": "collection_link", "label": "Collection Link" },
+        { "type": "image_picker", "id": "image_1", "label": "Image 1" },
+        { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+        { "type": "image_picker", "id": "image_3", "label": "Image 3" },
+        { "type": "image_picker", "id": "image_4", "label": "Image 4" }
+      ]
+    },
+    {
+      "type": "list_column",
+      "name": "List Column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Staff Choice" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid Placement",
+      "blocks": [
+        { "type": "image_grid_column" },
+        { "type": "image_grid_column" },
+        { "type": "list_column" }
+      ]
+    }
+  ]
+}
+{% endschema %}

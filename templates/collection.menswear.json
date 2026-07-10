@@ -57,9 +57,16 @@
           }
         }
       },
-      "block_order": ["tops", "bottoms", "outerwear", "footwear", "accessories", "tailoring"],
+      "block_order": [
+        "tops",
+        "bottoms",
+        "outerwear",
+        "footwear",
+        "accessories",
+        "tailoring"
+      ],
       "settings": {
-        "title": "Shop Menswear",
+        "title": "",
         "heading_size": "h2",
         "image_ratio": "square",
         "columns_desktop": 6,
@@ -74,18 +81,18 @@
     "staff-choice": {
       "type": "featured-collection",
       "settings": {
-        "title": "Menswear Staff Choice",
+        "collection": "roamwalk-staff-choice",
+        "products_to_show": 12,
+        "title": "Menswear Staff Pick",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "menswear",
-        "products_to_show": 12,
         "columns_desktop": 4,
+        "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": false,
         "view_all_style": "link",
-        "enable_desktop_slider": true,
         "color_scheme": "scheme-1",
         "image_ratio": "portrait",
         "image_shape": "default",
@@ -101,6 +108,7 @@
     },
     "product-grid": {
       "type": "main-collection-product-grid",
+      "disabled": true,
       "settings": {
         "products_per_page": 16,
         "columns_desktop": 4,

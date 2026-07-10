@@ -93,15 +93,47 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderProductCount(html) {
-    const count = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductCount').innerHTML;
+    const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
+    const count = parsedHTML.getElementById('ProductCount').innerHTML;
     const container = document.getElementById('ProductCount');
     const containerDesktop = document.getElementById('ProductCountDesktop');
     container.innerHTML = count;
     container.classList.remove('loading');
+
     if (containerDesktop) {
-      containerDesktop.innerHTML = count;
       containerDesktop.classList.remove('loading');
     }
+
+    // Update mobile drawer SHOP X LISTINGS button
+    const mobileCount = document.getElementById('MobileFilterProductCount');
+    if (mobileCount) {
+      const countText = container.textContent.trim();
+      const match = countText.match(/(\d[\d,]*)/);
+      if (match) {
+        mobileCount.textContent = match[1];
+      }
+    }
+
+    // Update mobile bar listing count
+    const mobileBarCount = document.getElementById('ProductCountMobileBar');
+    if (mobileBarCount) {
+      const countText = container.textContent.trim();
+      const match = countText.match(/(\d[\d,]*)/);
+      if (match) {
+        mobileBarCount.textContent = match[1] + ' listings';
+      }
+    }
+
+    // Update mobile sticky bar listing count
+    const mobileStickyBarCount = document.getElementById('ProductCountMobileStickyBar');
+    if (mobileStickyBarCount) {
+      const countText = container.textContent.trim();
+      const match = countText.match(/(\d[\d,]*)/);
+      if (match) {
+        mobileStickyBarCount.textContent = match[1] + ' listings';
+      }
+    }
+
     const loadingSpinners = document.querySelectorAll(
       '.facets-container .loading__spinner, facet-filters-form .loading__spinner'
     );
@@ -155,6 +187,8 @@ class FacetFiltersForm extends HTMLElement {
 
     FacetFiltersForm.renderActiveFacets(parsedHTML);
     FacetFiltersForm.renderAdditionalElements(parsedHTML);
+    FacetFiltersForm.updateMobileFilterSummaries();
+    FacetFiltersForm.updateDesktopSortBar(parsedHTML);
 
     if (countsToRender) {
       const closestJSFilterID = event.target.closest('.js-filter').id;
@@ -197,6 +231,61 @@ class FacetFiltersForm extends HTMLElement {
     });
 
     document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
+  }
+
+  static updateMobileFilterSummaries() {
+    const mobileForm = document.getElementById('FacetFiltersFormMobile');
+    if (!mobileForm) return;
+
+    mobileForm.querySelectorAll('.mobile-facets__details.js-filter').forEach((details) => {
+      // Skip Sort section
+      if (details.id && details.id.indexOf('SortBy') !== -1) return;
+
+      const summary = details.querySelector('.mobile-facets__summary');
+      if (!summary) return;
+
+      // Remove existing active value span
+      const existingValue = summary.querySelector('.mobile-facets__active-value');
+      if (existingValue) existingValue.remove();
+
+      // Collect checked values
+      const checked = details.querySelectorAll('.mobile-facets__checkbox:checked');
+      if (checked.length === 0) return;
+
+      const labels = [];
+      checked.forEach((cb) => {
+        const li = cb.closest('li');
+        if (!li) return;
+        const textLabel = li.querySelector('.facet-checkbox__text-label');
+        if (textLabel) {
+          let label = textLabel.textContent.trim();
+          if (label.indexOf('subcategory:') === 0) {
+            label = label.substring(12).trim();
+          }
+          labels.push(label);
+        }
+      });
+
+      if (labels.length === 0) return;
+
+      const valueSpan = document.createElement('span');
+      valueSpan.className = 'mobile-facets__active-value';
+      valueSpan.style.cssText = 'color:#3333cc;font-size:1.3rem;margin-left:auto;margin-right:8px;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;text-align:right;';
+      valueSpan.textContent = labels.join(', ');
+
+      const arrow = summary.querySelector('.mobile-facets__arrow');
+      if (arrow) {
+        arrow.parentNode.insertBefore(valueSpan, arrow);
+      }
+    });
+  }
+
+  static updateDesktopSortBar(parsedHTML) {
+    const newSortForm = parsedHTML.getElementById('FacetSortForm');
+    const currentSortForm = document.getElementById('FacetSortForm');
+    if (newSortForm && currentSortForm) {
+      currentSortForm.innerHTML = newSortForm.innerHTML;
+    }
   }
 
   static renderCounts(source, target) {
@@ -298,6 +387,12 @@ FacetFiltersForm.searchParamsInitial = window.location.search.slice(1);
 FacetFiltersForm.searchParamsPrev = window.location.search.slice(1);
 customElements.define('facet-filters-form', FacetFiltersForm);
 FacetFiltersForm.setListeners();
+
+// Instant local update of mobile filter summary on checkbox change
+document.addEventListener('change', (event) => {
+  if (!event.target.classList.contains('mobile-facets__checkbox')) return;
+  FacetFiltersForm.updateMobileFilterSummaries();
+});
 
 class PriceRange extends HTMLElement {
   constructor() {

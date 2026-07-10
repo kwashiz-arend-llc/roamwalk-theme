@@ -1,12 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "image_banner_a7CVFP": {
       "type": "image-banner",
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/RINKAN_26ss_top_banner.jpg",
+        "image": "shopify://shop_images/ROAMWALK_RINKAN_Top_Banner_Desktop_1900x700_2abcb828-29be-4a8e-8132-0ac0d3cf0c21.png",
+        "image_mobile": "shopify://shop_images/ROAMWALK_RINKAN_Top_Banner_Desktop_1900x700_750_x_500_px.png",
         "image_overlay_opacity": 0,
-        "image_height": "adapt",
+        "image_height": "medium",
         "image_behavior": "none",
         "desktop_content_position": "top-center",
         "desktop_content_alignment": "center",
@@ -65,9 +75,16 @@
           }
         }
       },
-      "block_order": ["tops", "bottoms", "outerwear", "footwear", "accessories", "tailoring"],
+      "block_order": [
+        "tops",
+        "bottoms",
+        "outerwear",
+        "footwear",
+        "accessories",
+        "tailoring"
+      ],
       "settings": {
-        "title": "Shop RINKAN",
+        "title": "",
         "heading_size": "h2",
         "image_ratio": "square",
         "columns_desktop": 6,
@@ -81,19 +98,20 @@
     },
     "staff-choice": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
+        "collection": "rinkan",
+        "products_to_show": 12,
         "title": "RINKAN Staff Choice",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "rinkan",
-        "products_to_show": 12,
         "columns_desktop": 4,
+        "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": false,
         "view_all_style": "link",
-        "enable_desktop_slider": true,
         "color_scheme": "scheme-1",
         "image_ratio": "portrait",
         "image_shape": "default",

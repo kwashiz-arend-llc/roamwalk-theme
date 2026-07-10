@@ -1,0 +1,153 @@
+<style>
+  .about-hiw {
+    background: #f8f8f8;
+  }
+  .about-hiw__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 60px 1.5rem;
+  }
+  .about-hiw__heading {
+    font-family: 'Oswald', 'Helvetica Neue', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0 0 40px 0;
+    text-align: center;
+  }
+  .about-hiw__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .about-hiw__step {
+    text-align: center;
+  }
+  .about-hiw__icon {
+    font-size: 3.2rem;
+    margin-bottom: 12px;
+  }
+  .about-hiw__step-title {
+    font-family: 'Oswald', 'Helvetica Neue', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 8px 0;
+  }
+  .about-hiw__step-text {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #555;
+  }
+  @media screen and (max-width: 749px) {
+    .about-hiw__inner {
+      padding: 40px 1.5rem;
+    }
+    .about-hiw__heading {
+      font-size: 2rem;
+    }
+    .about-hiw__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>
+
+<div class="about-hiw">
+  <div class="about-hiw__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="about-hiw__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="about-hiw__grid">
+      {%- for block in section.blocks -%}
+        <div class="about-hiw__step" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            <div class="about-hiw__icon">{{ block.settings.icon }}</div>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="about-hiw__step-title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="about-hiw__step-text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About How It Works",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How It Works"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji)",
+          "default": "🤝"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "We Partner"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "We build relationships with Japan's top vintage and archive shops — stores known for their eye and authenticity."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About How It Works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "icon": "🤝",
+            "title": "We Partner",
+            "text": "We build relationships with Japan's top vintage and archive shops — stores known for their eye and authenticity."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "icon": "📦",
+            "title": "We Handle Everything",
+            "text": "Photography, listing, pricing, customer service, and international shipping. Our partners focus on what they do best: finding great pieces."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "icon": "🌍",
+            "title": "You Discover",
+            "text": "Browse curated selections from multiple stores in one place, and get items shipped directly from Japan."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

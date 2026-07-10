@@ -1,0 +1,138 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "about-hero",
+      "settings": {
+        "heading": "",
+        "text": "ROAMWALK brings you the experience of walking through Japanese vintage shops — wherever you are in the world. We partner with Japanese vintage shops to bring their items, values, taste, and stories."
+      }
+    },
+    "story": {
+      "type": "about-story",
+      "settings": {
+        "image": "shopify://shop_images/ROAMWALK_About_Us_Top_Banner_1920x600_1.png",
+        "image_mobile": "shopify://shop_images/ROAMWALK_About_Us_Top_Banner_1920x600_750_x_500_px.png",
+        "heading": "The Best Selection from Japan's Vintage Shops",
+        "text": "<p>Japan's vintage shops are treasure troves of rare streetwear, designer archives, and one-of-a-kind pieces — but until now, you had to be there in person to find them.</p><p>ROAMWALK changes that. We bring the collections of Japan's most respected vintage stores directly to you, wherever you are in the world. Browse from shop to shop, discover pieces curated by experts with decades of experience, and feel the thrill of walking through Tokyo's best vintage districts — all from your screen.</p><p>This is what ROAMWALK means: roaming and walking through Japan's fashion culture, without borders.</p>",
+        "button_label_1": "",
+        "button_link_1": "",
+        "button_label_2": "",
+        "button_link_2": ""
+      }
+    },
+    "partners": {
+      "type": "about-partners",
+      "blocks": {
+        "store_rinkan": {
+          "type": "store",
+          "settings": {
+            "collection": "rinkan"
+          }
+        },
+        "store_heraldo": {
+          "type": "store",
+          "settings": {
+            "collection": "heraldo"
+          }
+        },
+        "store_kasacolle": {
+          "type": "store",
+          "settings": {
+            "collection": "kasacolle"
+          }
+        },
+        "store_mixvintage": {
+          "type": "store",
+          "settings": {
+            "collection": "mix-vintage"
+          }
+        },
+        "store_augustshop": {
+          "type": "store",
+          "settings": {
+            "collection": "august-shop"
+          }
+        }
+      },
+      "block_order": [
+        "store_rinkan",
+        "store_heraldo",
+        "store_kasacolle",
+        "store_mixvintage",
+        "store_augustshop"
+      ],
+      "settings": {
+        "title": "<strong>Our Partners</strong>",
+        "heading_size": "h2",
+        "see_more_link": "shopify://collections/find-by-store",
+        "image_ratio": "square",
+        "columns_desktop": 5,
+        "color_scheme": "",
+        "columns_mobile": "3",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "why": {
+      "type": "about-why",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Authenticity First",
+            "text": "Every item is verified by our partner shops, each with years of expertise."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Direct from Japan",
+            "text": "No middlemen. Items ship from the original store in Japan."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "One of a Kind",
+            "text": "Every piece is unique. When it's gone, it's gone."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "heading": "Why ROAMWALK?"
+      }
+    },
+    "cta": {
+      "type": "about-cta",
+      "settings": {
+        "heading": "Ready to Explore?",
+        "button_label_1": "SHOP NOW",
+        "button_link_1": "shopify://collections/new-arrivals",
+        "button_label_2": "FOLLOW US ON INSTAGRAM",
+        "button_link_2": "https://www.instagram.com/arend_store0704/"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "partners",
+    "why",
+    "cta"
+  ]
+}

@@ -125,6 +125,11 @@
             </h3>
           </div>
           <div class="card__badge {{ settings.badge_position }}">
+            {%- if card_product.tags contains 'staff-pick' -%}
+              <span class="badge badge--top-left" style="background:#000;color:#fff;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:0.05em;padding:4px 8px;position:absolute;top:8px;left:8px;z-index:1;">
+                STAFF PICK
+              </span>
+            {%- endif -%}
             {%- if card_product.available == false -%}
               <span
                 id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
@@ -145,65 +150,35 @@
       </div>
       <div class="card__content">
         <div class="card__information">
+          {%- comment -%} Brand (vendor) + Size on same line {%- endcomment -%}
+          {%- if show_vendor -%}
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;overflow:hidden;">
+              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+              <div style="font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">{{ card_product.vendor }}</div>
+              {%- assign card_size = card_product.variants.first.title -%}
+              {%- if card_size != blank and card_size != 'Default Title' -%}
+                <div style="font-size:1.2rem;font-weight:600;white-space:nowrap;flex-shrink:0;">{{ card_size }}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
           <h3
             class="card__heading{% if card_product.featured_media or settings.card_style == 'standard' %} h5{% endif %}"
             {% if card_product.featured_media or settings.card_style == 'card' %}
               id="title-{{ section_id }}-{{ card_product.id }}"
             {% endif %}
+            style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;display:block;max-width:100%;"
           >
             <a
               href="{{ card_product.url }}"
               id="CardLink-{{ section_id }}-{{ card_product.id }}"
               class="full-unstyled-link"
               aria-labelledby="CardLink-{{ section_id }}-{{ card_product.id }} Badge-{{ section_id }}-{{ card_product.id }}"
+              style="font-weight:400;font-size:1.2rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
             >
               {{ card_product.title | escape }}
             </a>
           </h3>
           <div class="card-information">
-            {%- if show_vendor -%}
-              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-              <div class="caption-with-letter-spacing light">{{ card_product.vendor }}</div>
-            {%- endif -%}
-
-            <span class="caption-large light">{{ block.settings.description | escape }}</span>
-
-            {%- if show_rating and card_product.metafields.reviews.rating.value != blank -%}
-              {% liquid
-                assign rating_decimal = 0
-                assign decimal = card_product.metafields.reviews.rating.value.rating | modulo: 1
-                if decimal >= 0.3 and decimal <= 0.7
-                  assign rating_decimal = 0.5
-                elsif decimal > 0.7
-                  assign rating_decimal = 1
-                endif
-              %}
-              <div
-                class="rating"
-                role="img"
-                aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
-              >
-                <span
-                  aria-hidden="true"
-                  class="rating-star"
-                  style="--rating: {{ card_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ card_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
-                ></span>
-              </div>
-              <p class="rating-text caption">
-                <span aria-hidden="true">
-                  {{- card_product.metafields.reviews.rating.value }} /
-                  {{ card_product.metafields.reviews.rating.value.scale_max -}}
-                </span>
-              </p>
-              <p class="rating-count caption">
-                <span aria-hidden="true">({{ card_product.metafields.reviews.rating_count }})</span>
-                <span class="visually-hidden">
-                  {{- card_product.metafields.reviews.rating_count }}
-                  {{ 'accessibility.total_reviews' | t -}}
-                </span>
-              </p>
-            {%- endif -%}
-
             {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
             {%- if card_product.quantity_price_breaks_configured? -%}
               {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
@@ -288,6 +263,8 @@
             {%- endif -%}
           </div>
         </div>
+        {%- comment -%} Quick-add hidden for card layout {%- endcomment -%}
+        {% comment %}
         {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
         {% if quick_add == 'standard' %}
           <div class="quick-add no-js-hidden">
@@ -548,7 +525,13 @@
             </div>
           {% endif %}
         {% endif %}
+        {% endcomment %}
         <div class="card__badge {{ settings.badge_position }}">
+          {%- if card_product.tags contains 'staff-pick' -%}
+            <span class="badge badge--top-left" style="background:#000;color:#fff;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:0.05em;padding:4px 8px;position:absolute;top:8px;left:8px;z-index:1;">
+              STAFF PICK
+            </span>
+          {%- endif -%}
           {%- if card_product.available == false -%}
             <span
               id="Badge-{{ section_id }}-{{ card_product.id }}"

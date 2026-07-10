@@ -3,6 +3,8 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'category-filter.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'category-filter.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'size-filter.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'keyword-filter.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -36,15 +38,83 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* Sticky sort bar: pull up to eliminate gap with header */
+  #DesktopSortBar,
+  #MobileStickyBar {
+    margin-top: calc(-1 * {{ section.settings.padding_top | times: 0.75 | round: 0 }}px);
+  }
+  @media screen and (min-width: 750px) {
+    #DesktopSortBar,
+    #MobileStickyBar {
+      margin-top: calc(-1 * {{ section.settings.padding_top }}px);
+    }
+  }
+
+  /* Hide sticky bar when nav menu drawer is open */
+  .menu-open ~ .section-{{ section.id }}-padding #MobileStickyBar,
+  .menu-open ~ * .section-{{ section.id }}-padding #MobileStickyBar {
+    visibility: hidden;
+    pointer-events: none;
+  }
 {%- endstyle -%}
 
 <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
   {%- paginate collection.products by section.settings.products_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
-      <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
-        <form class="facets-vertical-form" id="FacetSortForm">
-          <div class="facet-filters sorting caption">
+      <facet-filters-form class="facets facets-vertical-sort small-hide" id="DesktopSortBar" style="position:sticky;top:var(--header-height, 60px);z-index:2;background:#fff;border:none;outline:none;transition:top 0.15s ease,box-shadow 0.15s ease;">
+        <form class="facets-vertical-form page-width" id="FacetSortForm" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;padding:0.8rem 0;border-bottom:1px solid #e5e5e5;">
+          {%- comment -%} Left: listings count + active filter pills {%- endcomment -%}
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;flex:1;">
+            <span id="ProductCountDesktop" style="font-weight:700;font-size:1.4rem;white-space:nowrap;margin-right:0.5rem;">
+              {%- if collection.results_count -%}
+                {{ 'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count }}
+              {%- elsif collection.products_count == collection.all_products_count -%}
+                {{ collection.products_count }} listings
+              {%- else -%}
+                {{ collection.products_count }} listings for
+              {%- endif -%}
+            </span>
+            {%- for filter in collection.filters -%}
+              {%- for value in filter.active_values -%}
+                {%- assign pill_label = value.label | escape -%}
+                {%- if pill_label contains 'subcategory:' -%}
+                  {%- assign pill_label = pill_label | remove: 'subcategory:' -%}
+                {%- endif -%}
+                {%- assign filter_name = filter.label | escape -%}
+                {%- if filter_name contains 'Subcategory' -%}
+                  {%- assign filter_name = 'Category' -%}
+                {%- endif -%}
+                <facet-remove>
+                  <a href="{{ value.url_to_remove }}" style="display:inline-flex;align-items:center;gap:4px;background:#fff;color:#666;border:1px solid #ccc;padding:4px 10px;border-radius:2px;font-size:1.2rem;font-weight:600;text-decoration:none;text-transform:uppercase;white-space:nowrap;">
+                    {{ filter_name }}: {{ pill_label }} <span style="font-size:1.1rem;">×</span>
+                  </a>
+                </facet-remove>
+              {%- endfor -%}
+              {%- if filter.type == 'price_range' -%}
+                {%- assign p_min = filter.min_value.value -%}
+                {%- assign p_max = filter.max_value.value -%}
+                {%- if p_min != null or p_max != null -%}
+                  <facet-remove>
+                    <a href="{{ filter.url_to_remove }}" style="display:inline-flex;align-items:center;gap:4px;background:#fff;color:#666;border:1px solid #ccc;padding:4px 10px;border-radius:2px;font-size:1.2rem;font-weight:600;text-decoration:none;white-space:nowrap;">
+                      {{ p_min | default: 0 | money }} - {{ p_max | default: filter.range_max | money }} <span style="font-size:1.1rem;">×</span>
+                    </a>
+                  </facet-remove>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign total_active = 0 -%}
+            {%- for filter in collection.filters -%}
+              {%- assign total_active = total_active | plus: filter.active_values.size -%}
+            {%- endfor -%}
+            {%- if total_active > 0 -%}
+              <a href="{{ collection.url }}" class="underlined-link" style="font-size:1.3rem;white-space:nowrap;">Clear All</a>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Right: Sort by {%- endcomment -%}
+          <div class="facet-filters sorting caption" style="flex-shrink:0;">
             <div class="facet-filters__field">
               <h2 class="facet-filters__label caption-large text-body">
                 <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
@@ -74,29 +144,123 @@
               </div>
             </div>
           </div>
-
-          <div class="product-count-vertical light" role="status">
-            <h2 class="product-count__text text-body">
-              <span id="ProductCountDesktop">
-                {%- if collection.results_count -%}
-                  {{
-                    'templates.search.results_with_count'
-                    | t: terms: collection.terms, count: collection.results_count
-                  }}
-                {%- elsif collection.products_count == collection.all_products_count -%}
-                  {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
-                {%- else -%}
-                  {{
-                    'products.facets.product_count'
-                    | t: product_count: collection.products_count, count: collection.all_products_count
-                  }}
-                {%- endif -%}
-              </span>
-            </h2>
-            {%- render 'loading-spinner' -%}
-          </div>
         </form>
       </facet-filters-form>
+
+      <script>
+        (function() {
+          const sortBar = document.getElementById('DesktopSortBar');
+          if (!sortBar) return;
+
+          const stickyHeader = document.querySelector('sticky-header');
+          const headerEl = stickyHeader || null;
+
+          function updateSortBar() {
+            if (!headerEl) {
+              sortBar.style.top = '0px';
+              return;
+            }
+            /* Use the header-wrapper's actual bottom position as sortBar's top */
+            const headerBottom = headerEl.getBoundingClientRect().bottom;
+            /* Clamp: never go below 0 (header scrolled off) */
+            const topVal = Math.max(0, Math.round(headerBottom));
+            sortBar.style.top = topVal + 'px';
+
+            /* Shadow when stuck */
+            const rect = sortBar.getBoundingClientRect();
+            if (rect.top <= topVal + 2) {
+              sortBar.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
+            } else {
+              sortBar.style.boxShadow = 'none';
+            }
+          }
+
+          window.addEventListener('scroll', updateSortBar, { passive: true });
+          window.addEventListener('resize', updateSortBar, { passive: true });
+
+          /* Also watch header class changes */
+          if (stickyHeader) {
+            new MutationObserver(updateSortBar).observe(stickyHeader, { attributes: true, attributeFilter: ['class'] });
+            /* Watch nav hide/show (display:none toggle) */
+            new MutationObserver(updateSortBar).observe(stickyHeader, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+          }
+
+          /* Initial call */
+          updateSortBar();
+        })();
+      </script>
+    {%- endif -%}
+
+    {% comment %} ── Mobile sticky sort bar ── {% endcomment %}
+    {%- if section.settings.filter_type == 'vertical' -%}
+      <div class="medium-hide large-up-hide" id="MobileStickyBar" style="position:sticky;top:var(--header-height, 60px);z-index:2;background:#fff;transition:top 0.15s ease,box-shadow 0.15s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.8rem 1.5rem;border-bottom:1px solid #e5e5e5;">
+          <span id="ProductCountMobileStickyBar" style="font-weight:700;font-size:1.4rem;white-space:nowrap;">
+            {%- if collection.products_count -%}
+              {{ collection.products_count }} listings
+            {%- else -%}
+              {{ collection.all_products_count }} listings
+            {%- endif -%}
+          </span>
+          <button type="button" id="MobileStickyFilterBtn" style="background:#000;color:#fff;padding:8px 20px;font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;border:none;cursor:pointer;">
+            FILTER
+          </button>
+        </div>
+      </div>
+      <script>
+        (function() {
+          var btn = document.getElementById('MobileStickyFilterBtn');
+          if (!btn) return;
+
+          /* Open the mobile facets drawer */
+          btn.addEventListener('click', function() {
+            var summary = document.querySelector('.mobile-facets__wrapper .mobile-facets__open-wrapper');
+            if (summary) summary.click();
+          });
+
+          /* Sticky top tracking */
+          var bar = document.getElementById('MobileStickyBar');
+          if (!bar) return;
+
+          var stickyHeader = document.querySelector('sticky-header');
+          var headerEl = stickyHeader ? stickyHeader.querySelector('.section-header') || stickyHeader : null;
+
+          function updateMobileBar() {
+            /* Hide when nav menu drawer is open */
+            var menuOpen = document.querySelector('.menu-open') || document.body.classList.contains('overflow-hidden-mobile');
+            if (menuOpen) {
+              bar.style.visibility = 'hidden';
+              bar.style.pointerEvents = 'none';
+              return;
+            } else {
+              bar.style.visibility = '';
+              bar.style.pointerEvents = '';
+            }
+
+            if (!headerEl) { bar.style.top = '0px'; return; }
+            var headerBottom = headerEl.getBoundingClientRect().bottom;
+            var topVal = Math.max(0, headerBottom);
+            bar.style.top = topVal + 'px';
+
+            var rect = bar.getBoundingClientRect();
+            bar.style.boxShadow = (rect.top <= topVal + 2) ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+          }
+
+          window.addEventListener('scroll', updateMobileBar, { passive: true });
+          window.addEventListener('resize', updateMobileBar, { passive: true });
+          if (stickyHeader) {
+            new MutationObserver(updateMobileBar).observe(stickyHeader, { attributes: true, attributeFilter: ['class'] });
+          }
+          /* Watch body class for menu-open overlay */
+          new MutationObserver(updateMobileBar).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+          /* Watch header for menu-open class */
+          var headerSection = document.querySelector('.section-header');
+          if (headerSection) {
+            new MutationObserver(updateMobileBar).observe(headerSection, { attributes: true, attributeFilter: ['class'] });
+          }
+          updateMobileBar();
+        })();
+      </script>
     {%- endif -%}
 
     <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
@@ -155,16 +319,20 @@
               "
             >
               {% assign skip_card_product_styles = false %}
+              {%- comment -%} Render available products first, then sold-out products {%- endcomment -%}
+              {%- assign render_index = 0 -%}
               {%- for product in collection.products -%}
-                {% assign lazy_load = false %}
-                {%- if forloop.index > 2 -%}
-                  {%- assign lazy_load = true -%}
-                {%- endif -%}
+                {%- if product.available -%}
+                  {%- assign render_index = render_index | plus: 1 -%}
+                  {% assign lazy_load = false %}
+                  {%- if render_index > 2 -%}
+                    {%- assign lazy_load = true -%}
+                  {%- endif -%}
                 <li
                   class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                   {% if settings.animations_reveal_on_scroll %}
                     data-cascade
-                    style="--animation-order: {{ forloop.index }};"
+                    style="--animation-order: {{ render_index }};"
                   {% endif %}
                 >
                   {% render 'card-product',
@@ -181,6 +349,33 @@
                   %}
                 </li>
                 {%- assign skip_card_product_styles = true -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- comment -%} Now render sold-out products {%- endcomment -%}
+              {%- for product in collection.products -%}
+                {%- unless product.available -%}
+                  {%- assign render_index = render_index | plus: 1 -%}
+                <li
+                  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                  {% if settings.animations_reveal_on_scroll %}
+                    data-cascade
+                    style="--animation-order: {{ render_index }};"
+                  {% endif %}
+                >
+                  {% render 'card-product',
+                    card_product: product,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    image_shape: section.settings.image_shape,
+                    show_secondary_image: section.settings.show_secondary_image,
+                    show_vendor: section.settings.show_vendor,
+                    show_rating: section.settings.show_rating,
+                    lazy_load: true,
+                    skip_styles: skip_card_product_styles,
+                    quick_add: section.settings.quick_add,
+                    section_id: section.id
+                  %}
+                </li>
+                {%- endunless -%}
               {%- endfor -%}
             </ul>
 

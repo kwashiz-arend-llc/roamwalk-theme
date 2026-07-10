@@ -9,20 +9,20 @@
  */
 {
   "sections": {
-    "slideshow_96fG33": {
+    "slideshow_CrfKPm": {
       "type": "slideshow",
       "blocks": {
-        "slide_copy01": {
+        "slide_diCB8J": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/top_banner_logo_desktop.jpg",
-            "image_mobile": "shopify://shop_images/top_banner_logo_mobile.jpg",
+            "image": "shopify://shop_images/ROAMWALK_TopBanner-1_20260419.png",
+            "image_mobile": "shopify://shop_images/1_1dc48616-0fd5-4abe-95c1-34f5242f2d8d.png",
             "image_overlay_opacity": 0,
-            "heading": "",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "",
-            "link": "shopify://collections/ura-hara-brands",
+            "heading": "<strong>Harajuku Style</strong>",
+            "heading_size": "h0",
+            "subheading": "UNDERCOVER, BAPE, GOODENOUGH +MORE",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/harajuku-style",
             "button_style_secondary": false,
             "show_text_box": true,
             "box_align": "middle-center",
@@ -31,17 +31,35 @@
             "color_scheme": "scheme-1"
           }
         },
-        "slide_xXNeTR": {
+        "slide_hEYeFr": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/top_banner_ura-hara_desktop.jpg",
-            "image_mobile": "shopify://shop_images/top_banner_ura-hara_mobile.jpg",
+            "image": "shopify://shop_images/ROAMWALK_TopBanner-2_20260419.png",
+            "image_mobile": "shopify://shop_images/2_0ee78857-a1e1-4c99-a06c-39a3682fc202.png",
             "image_overlay_opacity": 0,
-            "heading": "",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "",
-            "link": "shopify://collections/ura-hara-brands",
+            "heading": "<strong>Trending Hoodies</strong>",
+            "heading_size": "h0",
+            "subheading": "SUPREME, ERD, VETEMENTS + MORE",
+            "button_label": "SHOP NOW",
+            "link": "shopify://collections/trending-hoodies",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": ""
+          }
+        },
+        "slide_HHgNkq": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Deals S/S 26'</strong>",
+            "heading_size": "h0",
+            "subheading": "LIVE NOW",
+            "button_label": "SHOP NOW",
+            "link": "",
             "button_style_secondary": false,
             "show_text_box": true,
             "box_align": "middle-center",
@@ -50,36 +68,16 @@
             "color_scheme": "scheme-1"
           }
         },
-        "slide_TMkyT8": {
+        "slide_X7NYPM": {
           "type": "slide",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/top_banner_what_s_roamwalk_desktop.jpg",
-            "image_mobile": "shopify://shop_images/top_banner_what_s_roamwalk_mobile.jpg",
             "image_overlay_opacity": 0,
-            "heading": "",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "",
-            "link": "shopify://pages/about-us",
-            "button_style_secondary": false,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_MXYKNz": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/top_banner_shipping_policy_desktop.jpg",
-            "image_mobile": "shopify://shop_images/top_banner_shipping_policy_mobile.jpg",
-            "image_overlay_opacity": 0,
-            "heading": "",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "",
-            "link": "shopify://pages/shipping-return-policy",
+            "heading": "<strong>What's ROAMWALK?</strong>",
+            "heading_size": "h0",
+            "subheading": "XXXXX",
+            "button_label": "SHOP NOW",
+            "link": "",
             "button_style_secondary": false,
             "show_text_box": true,
             "box_align": "middle-center",
@@ -90,35 +88,35 @@
         }
       },
       "block_order": [
-        "slide_copy01",
-        "slide_xXNeTR",
-        "slide_TMkyT8",
-        "slide_MXYKNz"
+        "slide_diCB8J",
+        "slide_hEYeFr",
+        "slide_HHgNkq",
+        "slide_X7NYPM"
       ],
       "name": "t:sections.slideshow.presets.name",
       "settings": {
         "layout": "full_bleed",
-        "slide_height": "small",
+        "slide_height": "adapt_image",
         "slider_visual": "dots",
         "auto_rotate": true,
         "change_slides_speed": 5,
         "image_behavior": "none",
         "show_text_below": true,
-        "accessibility_info": ""
+        "accessibility_info": "Slideshow about our brand"
       }
     },
     "featured_collection_NewArr": {
       "type": "featured-collection",
-      "name": "New Arrivals",
+      "name": "Daily Picks for You",
       "settings": {
-        "collection": "new-arrivals",
-        "products_to_show": 8,
-        "title": "<strong>New Arrivals</strong>",
-        "heading_size": "h1",
+        "collection": "roamwalk-staff-choice",
+        "products_to_show": 20,
+        "title": "<strong>ROAMWALK Staff Pick</strong>",
+        "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "columns_desktop": 4,
+        "columns_desktop": 6,
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
@@ -136,198 +134,114 @@
         "padding_bottom": 36
       }
     },
-    "featured_collection_LxCXFw": {
-      "type": "featured-collection",
-      "name": "Pickup for You",
-      "settings": {
-        "collection": "pickup-for-you",
-        "products_to_show": 8,
-        "title": "<strong>Pickup for You</strong>",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": true,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
-        "color_scheme": "",
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": true,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "rich_text_TrendVA": {
-      "type": "rich-text",
+    "collection_grid_placement": {
+      "type": "collection-grid-placement",
       "blocks": {
-        "heading_TrendVA": {
-          "type": "heading",
+        "col_left": {
+          "type": "image_grid_column",
           "settings": {
-            "heading": "",
-            "heading_size": "h1"
+            "subtitle": "CDG, YOHJI YAMAMOTO +MORE",
+            "title": "JAPANESE BRANDS",
+            "collection_link": "shopify://collections/japanese-brands-collection",
+            "image_1": "shopify://shop_images/pic_1_22.jpg",
+            "image_2": "shopify://shop_images/77b4758a58b8a57a61353ec6decae837_405aed6a-25a5-43b9-9279-fee6d8d87525.jpg",
+            "image_3": "shopify://shop_images/afbe8a7a7a101207c1ecc0da4b07f0c5_e2d68b2e-f2ca-4483-9552-d083129cd825.jpg",
+            "image_4": "shopify://shop_images/15051-260315-0112_1.jpg"
           }
         },
-        "text_TrendVA": {
-          "type": "text",
+        "col_center": {
+          "type": "image_grid_column",
           "settings": {
-            "text": ""
+            "subtitle": "From RINKAN +MORE",
+            "title": "CHROME HEARTS BEATS",
+            "collection_link": "shopify://collections/chrome-hearts",
+            "image_1": "shopify://shop_images/15165-251007-0280_1.webp",
+            "image_2": "shopify://shop_images/15160-250428-0174_1.webp",
+            "image_3": "shopify://shop_images/imgi_2_pic_1_1750ac18-8128-4a55-8e02-ea70e0132204_1.jpg",
+            "image_4": "shopify://shop_images/15268-260113-0151_1.webp"
           }
         },
-        "button_TrendVA": {
-          "type": "button",
+        "col_right": {
+          "type": "list_column",
           "settings": {
-            "button_label": "View All",
-            "button_link": "shopify://collections/all-items",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "New Arrivals",
+            "subtitle": "FROM JAPNESE VINTAGE SHOP",
+            "collection": "new-arrivals"
           }
         }
       },
       "block_order": [
-        "heading_TrendVA",
-        "text_TrendVA",
-        "button_TrendVA"
+        "col_left",
+        "col_center",
+        "col_right"
       ],
-      "name": "Pickup for You View All",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 40
-      }
+      "settings": {}
     },
-    "featured_collection_9NT9PH": {
-      "type": "featured-collection",
-      "disabled": true,
-      "name": "Most Favorite Item",
-      "settings": {
-        "collection": "roamwalk",
-        "products_to_show": 4,
-        "title": "<strong>Most Favorite Item</strong>",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": true,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "collection_list_8iDFfm": {
-      "type": "collection-list",
+    "split_placement": {
+      "type": "split-placement",
       "blocks": {
-        "featured_collection_jrrCHG": {
-          "type": "featured_collection",
+        "sp_grid": {
+          "type": "image_grid",
           "settings": {
-            "collection": "roamwalk"
+            "subtitle": "CHROME HEARTS, RICK OWENS, SUPREME +MORE",
+            "title": "RINKAN",
+            "collection_link": "shopify://collections/rinkan",
+            "image_1": "shopify://shop_images/10625-251106-0113_1.webp",
+            "image_2": "shopify://shop_images/10626-260125-0058_1.jpg",
+            "image_3": "shopify://shop_images/10829-260413-0081_1_b5204ee4-2a6f-40db-b3e7-281be8b5b7d0.jpg",
+            "image_4": "shopify://shop_images/15379-260411-0235_1.webp"
           }
         },
-        "featured_collection_UEabmi": {
-          "type": "featured_collection",
+        "sp_banner": {
+          "type": "banner",
           "settings": {
-            "collection": "rinkan"
-          }
-        },
-        "featured_collection_rEMWbf": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "heraldo"
-          }
-        },
-        "featured_collection_kywH4z": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "is-enough"
+            "image": "shopify://shop_images/ROAMWALK_Top_Banner_1200x800_2.png",
+            "image_mobile": "shopify://shop_images/ROAMWALK_Top_Banner_1200x800_750_x_500_px_1.png",
+            "link": "shopify://collections/rinkan",
+            "subtitle": "",
+            "title": "",
+            "description": "\"Always select items that can only be found here.\" - RINKAN"
           }
         }
       },
       "block_order": [
-        "featured_collection_jrrCHG",
-        "featured_collection_UEabmi",
-        "featured_collection_rEMWbf",
-        "featured_collection_kywH4z"
+        "sp_grid",
+        "sp_banner"
       ],
-      "name": "Most Favorite Stores",
-      "settings": {
-        "title": "<strong>Most Favorite Stores</strong>",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 4,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
+      "settings": {}
     },
-    "rich_text_GapeGd": {
-      "type": "rich-text",
+    "split_placement_rev": {
+      "type": "split-placement-reverse",
       "blocks": {
-        "heading_GgYGcF": {
-          "type": "heading",
+        "spr_banner": {
+          "type": "banner",
           "settings": {
-            "heading": "",
-            "heading_size": "h1"
+            "image": "shopify://shop_images/ROAMWALK_Top_Banner_1200x800_1.png",
+            "image_mobile": "shopify://shop_images/2.png",
+            "link": "shopify://collections/heraldo",
+            "subtitle": "\"NERD-CORE\" fashion is an exquisite cross between mode and nerd.HeralDo \"NERD-CORE\" fashion is an exquisite cross between mode and nerd.",
+            "title": "",
+            "description": ""
           }
         },
-        "text_XDdLpb": {
-          "type": "text",
+        "spr_grid": {
+          "type": "image_grid",
           "settings": {
-            "text": ""
-          }
-        },
-        "button_XCTnYA": {
-          "type": "button",
-          "settings": {
-            "button_label": "View All",
-            "button_link": "shopify://collections/find-by-store",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "subtitle": "\"Nerd-Core\" Collection From Japan",
+            "title": "HeralDo",
+            "collection_link": "shopify://collections/heraldo",
+            "image_1": "shopify://shop_images/0cc92fe10e9ec83725e2d8122b6c443f_42ae5870-d97c-42d3-a878-1e2fd3909902.jpg",
+            "image_2": "shopify://shop_images/d81d1099d2a0c37c9c83b2d009730a04_cd623c08-e921-4f68-88f8-bf51a728e7c4.jpg",
+            "image_3": "shopify://shop_images/a914b810af16df465f0ed8d78e16bd44_b7795f9f-df6b-455b-98ff-6df0206795c6.jpg",
+            "image_4": "shopify://shop_images/1315dc3906b9084daa44f6aa618407d0_7f2e12d3-533f-4b94-b4ea-200ff76ec0e5.jpg"
           }
         }
       },
       "block_order": [
-        "heading_GgYGcF",
-        "text_XDdLpb",
-        "button_XCTnYA"
+        "spr_banner",
+        "spr_grid"
       ],
-      "name": "Most Favorite Stores View All",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 40
-      }
+      "settings": {}
     },
     "collection_list_p6gy6e": {
       "type": "collection-list",
@@ -408,158 +322,87 @@
       "name": "Pickup Brands",
       "settings": {
         "title": "<strong>Pickup Brands</strong>",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_ratio": "square",
         "columns_desktop": 5,
         "color_scheme": "",
         "show_view_all": false,
-        "columns_mobile": "2",
+        "columns_mobile": "3",
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 0
       }
     },
-    "rich_text_yVEbdA": {
-      "type": "rich-text",
+    "collection_list_tYGQ6X": {
+      "type": "collection-list",
       "blocks": {
-        "heading_cLq88E": {
-          "type": "heading",
+        "featured_collection_t6LrLc": {
+          "type": "featured_collection",
           "settings": {
-            "heading": "",
-            "heading_size": "h1"
+            "collection": "tops"
           }
         },
-        "text_Xkxkr9": {
-          "type": "text",
+        "featured_collection_fPyCaY": {
+          "type": "featured_collection",
           "settings": {
-            "text": ""
+            "collection": "bottoms"
           }
         },
-        "button_gYLJT8": {
-          "type": "button",
+        "featured_collection_k3XgQq": {
+          "type": "featured_collection",
           "settings": {
-            "button_label": "View All",
-            "button_link": "shopify://collections/find-by-brand",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "collection": "outerwear"
+          }
+        },
+        "featured_collection_yfKdQw": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "shoes"
+          }
+        },
+        "featured_collection_LkMLAj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "accessories"
+          }
+        },
+        "featured_collection_ii4Fgk": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "tailoring"
           }
         }
       },
       "block_order": [
-        "heading_cLq88E",
-        "text_Xkxkr9",
-        "button_gYLJT8"
+        "featured_collection_t6LrLc",
+        "featured_collection_fPyCaY",
+        "featured_collection_k3XgQq",
+        "featured_collection_yfKdQw",
+        "featured_collection_LkMLAj",
+        "featured_collection_ii4Fgk"
       ],
-      "name": "Pickup Brands View All",
+      "name": "Shop Menswear",
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
+        "title": "<strong>Shop Menswear</strong>",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 6,
         "color_scheme": "",
-        "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 40
-      }
-    },
-    "rich_text_i8HnYi": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_rracXD": {
-          "type": "heading",
-          "settings": {
-            "heading": "What's ROAMWALK?",
-            "heading_size": "h1"
-          }
-        },
-        "text_g7FQpk": {
-          "type": "text",
-          "settings": {
-            "text": "<p>We offer curated Japanese vintage clothings, partnered with various Japanese vintage store.</p><p>You will find curated vintage  clothings, follow your favaorite store, roamed-walk Japanese vintage items.</p>"
-          }
-        },
-        "button_VQ4cEp": {
-          "type": "button",
-          "settings": {
-            "button_label": "About Us",
-            "button_link": "shopify://pages/about-us",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_rracXD",
-        "text_g7FQpk",
-        "button_VQ4cEp"
-      ],
-      "name": "What's ROAMWALK",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "rich_text_6JicQ7": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_brx7BV": {
-          "type": "heading",
-          "settings": {
-            "heading": "Shipping & Return Policy",
-            "heading_size": "h1"
-          }
-        },
-        "text_pbnr3E": {
-          "type": "text",
-          "settings": {
-            "text": "<p>$30 per shipping. You will get<strong> free shipping</strong> when you purchase more than $500.</p><p>All shipping will be DDU (Delivered Duty Unpaid), and <strong>buyers will pay the import duty</strong>.</p>"
-          }
-        },
-        "button_6mPqTV": {
-          "type": "button",
-          "settings": {
-            "button_label": "See Details",
-            "button_link": "shopify://pages/shipping-return-policy",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_brx7BV",
-        "text_pbnr3E",
-        "button_6mPqTV"
-      ],
-      "name": "Shipping Policy",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 40
+        "show_view_all": false,
+        "columns_mobile": "3",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     }
   },
   "order": [
-    "slideshow_96fG33",
+    "slideshow_CrfKPm",
     "featured_collection_NewArr",
-    "featured_collection_LxCXFw",
-    "rich_text_TrendVA",
-    "featured_collection_9NT9PH",
-    "collection_list_8iDFfm",
-    "rich_text_GapeGd",
+    "collection_grid_placement",
+    "split_placement",
+    "split_placement_rev",
     "collection_list_p6gy6e",
-    "rich_text_yVEbdA",
-    "rich_text_i8HnYi",
-    "rich_text_6JicQ7"
+    "collection_list_tYGQ6X"
   ]
 }

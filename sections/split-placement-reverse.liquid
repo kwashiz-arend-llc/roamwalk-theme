@@ -1,0 +1,287 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  .split-placement-rev {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 40px 1.5rem;
+  }
+  .split-placement-rev__col {
+    min-width: 0;
+  }
+  .split-placement-rev__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .split-placement-rev__title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 16px 0;
+  }
+  .split-placement-rev__image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .split-placement-rev__image-grid a {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f5;
+  }
+  .split-placement-rev__image-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .split-placement-rev__image-grid a:hover img {
+    transform: scale(1.05);
+  }
+  .split-placement-rev__image-cell {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f5;
+  }
+  .split-placement-rev__image-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .split-placement-rev__grid-link:hover .split-placement-rev__image-cell img {
+    transform: scale(1.05);
+  }
+  .split-placement-rev__overlay-label {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    text-decoration: none;
+  }
+  /* Right: banner */
+  .split-placement-rev__banner {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+  .split-placement-rev__banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .split-placement-rev__banner-img-mobile {
+    display: none;
+  }
+  @media screen and (max-width: 749px) {
+    .split-placement-rev__banner-img-desktop {
+      display: none;
+    }
+    .split-placement-rev__banner-img-mobile {
+      display: block;
+    }
+  }
+  .split-placement-rev__banner:hover img {
+    transform: scale(1.03);
+  }
+  .split-placement-rev__banner-text {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    background: rgba(255,255,255,0.92);
+    padding: 20px 24px;
+    border-radius: 4px;
+  }
+  .split-placement-rev__banner-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .split-placement-rev__banner-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 8px 0;
+  }
+  .split-placement-rev__banner-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #444;
+    margin: 0;
+    line-height: 1.5;
+  }
+  @media screen and (max-width: 749px) {
+    .split-placement-rev {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 24px 1.5rem;
+    }
+    /* On mobile, show image grid first (top), then banner (bottom) */
+    .split-placement-rev .split-placement-rev__col:has(.split-placement-rev__image-grid) {
+      order: -1;
+    }
+    .split-placement-rev__banner {
+      min-height: 300px;
+    }
+    .split-placement-rev__banner-text {
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 12px 16px;
+    }
+    .split-placement-rev__banner-sub {
+      font-size: 0.9rem;
+    }
+    .split-placement-rev__banner-title {
+      font-size: 1.4rem;
+      margin: 0 0 4px 0;
+    }
+    .split-placement-rev__banner-desc {
+      font-size: 1.1rem;
+    }
+  }
+</style>
+
+<div class="split-placement-rev">
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'image_grid' -%}
+      <div class="split-placement-rev__col" {{ block.shopify_attributes }}>
+        {%- if block.settings.subtitle != blank -%}
+          <div class="split-placement-rev__subtitle">{{ block.settings.subtitle }}</div>
+        {%- endif -%}
+        {%- if block.settings.title != blank -%}
+          <h3 class="split-placement-rev__title">{{ block.settings.title }}</h3>
+        {%- endif -%}
+        <div class="split-placement-rev__image-grid">
+          {%- assign col_link = block.settings.collection_link | default: '#' -%}
+          <a href="{{ col_link }}" class="split-placement-rev__grid-link" style="text-decoration:none; color:inherit; display:contents;">
+          {%- if block.settings.image_1 != blank -%}
+            <div class="split-placement-rev__image-cell">
+              {{ block.settings.image_1 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- else -%}<div class="split-placement-rev__image-cell" style="background:#eee;"></div>{%- endif -%}
+          {%- if block.settings.image_2 != blank -%}
+            <div class="split-placement-rev__image-cell">
+              {{ block.settings.image_2 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- else -%}<div class="split-placement-rev__image-cell" style="background:#eee;"></div>{%- endif -%}
+          {%- if block.settings.image_3 != blank -%}
+            <div class="split-placement-rev__image-cell">
+              {{ block.settings.image_3 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- else -%}<div class="split-placement-rev__image-cell" style="background:#ddd;"></div>{%- endif -%}
+          <div class="split-placement-rev__image-cell" style="position:relative;">
+            {%- if block.settings.image_4 != blank -%}
+              {{ block.settings.image_4 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- endif -%}
+            <span class="split-placement-rev__overlay-label">+ VIEW MORE</span>
+          </div>
+          </a>
+        </div>
+      </div>
+    {%- elsif block.type == 'banner' -%}
+      <div class="split-placement-rev__col" {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.link | default: '#' }}" class="split-placement-rev__banner">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'split-placement-rev__banner-img-desktop' }}
+          {%- endif -%}
+          {%- if block.settings.image_mobile != blank -%}
+            {{ block.settings.image_mobile | image_url: width: 800 | image_tag: loading: 'lazy', class: 'split-placement-rev__banner-img-mobile' }}
+          {%- elsif block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', class: 'split-placement-rev__banner-img-mobile' }}
+          {%- endif -%}
+          <div class="split-placement-rev__banner-text">
+            {%- if block.settings.subtitle != blank -%}
+              <div class="split-placement-rev__banner-sub">{{ block.settings.subtitle }}</div>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="split-placement-rev__banner-title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="split-placement-rev__banner-desc">{{ block.settings.description }}</p>
+            {%- endif -%}
+          </div>
+        </a>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Split Placement Reverse",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 2,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "image_grid",
+      "name": "Image Grid",
+      "settings": [
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "collection_link", "label": "Collection Link" },
+        { "type": "image_picker", "id": "image_1", "label": "Image 1" },
+        { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+        { "type": "image_picker", "id": "image_3", "label": "Image 3" },
+        { "type": "image_picker", "id": "image_4", "label": "Image 4" }
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Banner Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Banner Image (Mobile)" },
+        { "type": "url", "id": "link", "label": "Banner Link" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Placement Reverse",
+      "blocks": [
+        { "type": "banner" },
+        { "type": "image_grid" }
+      ]
+    }
+  ]
+}
+{% endschema %}

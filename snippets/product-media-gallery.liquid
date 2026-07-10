@@ -51,6 +51,12 @@
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
+  {%- if product.tags contains 'staff-pick' -%}
+    <span style="position:absolute;top:12px;left:12px;z-index:2;background:#000;color:#fff;font-weight:700;font-size:1.1rem;text-transform:uppercase;letter-spacing:0.05em;padding:5px 10px;pointer-events:none;">
+      STAFF PICK
+    </span>
+    <style>media-gallery#MediaGallery-{{ section.id }} { position: relative; }</style>
+  {%- endif -%}
   <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
   <slider-component id="GalleryViewer-{{ section.id }}" class="slider-mobile-gutter">
     <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">

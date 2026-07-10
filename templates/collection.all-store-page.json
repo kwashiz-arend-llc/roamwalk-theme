@@ -42,6 +42,24 @@
     "collection_list_TAnQXj": {
       "type": "collection-list",
       "blocks": {
+        "featured_collection_9a9cQ7": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "atlantis"
+          }
+        },
+        "featured_collection_Pbbhar": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "august-shop"
+          }
+        },
+        "featured_collection_HgwkUX": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "brand-box"
+          }
+        },
         "featured_collection_AVetLF": {
           "type": "featured_collection",
           "settings": {
@@ -60,10 +78,28 @@
             "collection": "is-enough"
           }
         },
-        "featured_collection_zCJE4j": {
+        "featured_collection_zrtDnh": {
           "type": "featured_collection",
           "settings": {
             "collection": "kasacolle"
+          }
+        },
+        "featured_collection_6px886": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "mix-vintage"
+          }
+        },
+        "featured_collection_Ue8aUN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "next51"
+          }
+        },
+        "featured_collection_9wwrGj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "now2"
           }
         },
         "featured_collection_WJeGpq": {
@@ -78,16 +114,16 @@
             "collection": "rinkan"
           }
         },
-        "featured_collection_9wwrGj": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "rick"
-          }
-        },
         "featured_collection_8frHKN": {
           "type": "featured_collection",
           "settings": {
             "collection": "roamwalk"
+          }
+        },
+        "featured_collection_rmknKc": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "vintage-shop-dp"
           }
         },
         "featured_collection_bq9UTg": {
@@ -98,14 +134,20 @@
         }
       },
       "block_order": [
+        "featured_collection_9a9cQ7",
+        "featured_collection_Pbbhar",
+        "featured_collection_HgwkUX",
         "featured_collection_AVetLF",
         "featured_collection_jbAViU",
         "featured_collection_brrBgf",
-        "featured_collection_zCJE4j",
+        "featured_collection_zrtDnh",
+        "featured_collection_6px886",
+        "featured_collection_Ue8aUN",
+        "featured_collection_9wwrGj",
         "featured_collection_WJeGpq",
         "featured_collection_Rnk01",
-        "featured_collection_9wwrGj",
         "featured_collection_8frHKN",
+        "featured_collection_rmknKc",
         "featured_collection_bq9UTg"
       ],
       "name": "t:sections.collection-list.presets.name",
