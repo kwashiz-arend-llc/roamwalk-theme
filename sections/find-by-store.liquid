@@ -1,0 +1,204 @@
+{% comment %}
+  Find by Store（メニュー連動・自動整列）
+
+  指定したメニュー（ナビゲーション）に登録されたコレクションを読み取り、
+  タイトルのアルファベット順に自動で並べ替えてロゴカードを描画する。
+
+  - ストア追加はメニューに項目を足すだけ（位置はどこでもよい）
+  - 上限なし（旧 collection-list の max_blocks: 15 制約を撤廃）
+  - 見た目は card-collection / section-collection-list.css を再利用し現行踏襲
+{% endcomment %}
+
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+<style>
+  @media screen and (max-width: 749px) {
+    .find-by-store-wrapper .card__heading,
+    .find-by-store-wrapper .card__heading a {
+      font-size: 1.1rem !important;
+    }
+  }
+</style>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  # メニューからコレクションだけを抽出し、タイトル順（大文字小文字を区別しない）に整列
+  assign store_links = section.settings.menu.links | where: 'type', 'collection_link' | sort_natural: 'title'
+  assign store_count = store_links.size
+
+  # card-collection の画像サイズ計算用（元実装と同じく最大3で頭打ち）
+  assign columns = store_count
+  if columns > 3
+    assign columns = 3
+  endif
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="collection-list-wrapper find-by-store-wrapper page-width isolate{% if section.settings.title == blank %} no-heading{% endif %} no-mobile-link section-{{ section.id }}-padding">
+    {%- unless section.settings.title == blank -%}
+      <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin">
+        <h2
+          id="SectionHeading-{{ section.id }}"
+          class="collection-list-title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        >
+          {{ section.settings.title }}
+        </h2>
+      </div>
+    {%- endunless -%}
+
+    {%- if store_count > 0 -%}
+      <ul
+        class="collection-list contains-card contains-card--collection{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down collection-list--{{ store_count }}-items"
+        role="list"
+      >
+        {%- for link in store_links -%}
+          <li
+            class="collection-list__item grid__item{% if link.object.featured_image == nil %} collection-list__item--no-media{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: {{ forloop.index }};"
+            {% endif %}
+          >
+            {%- assign placeholder_image_index = forloop.index0 | modulo: 4 | plus: 1 -%}
+            {%- assign placeholder_image = 'collection-apparel-' | append: placeholder_image_index -%}
+            {% render 'card-collection',
+              card_collection: link.object,
+              media_aspect_ratio: section.settings.image_ratio,
+              columns: columns,
+              placeholder_image: placeholder_image
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif request.design_mode -%}
+      {% comment %} テーマエディタ上でのみ表示するセットアップ案内（お客様には見えない） {% endcomment %}
+      <div class="center" style="padding: 4rem 2rem; border: 1px dashed #999;">
+        <p>
+          メニューが未設定です。セクション設定の「メニュー」で、ストアのコレクションを登録した
+          メニュー（例: Find by Store List）を選択してください。
+        </p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Find by Store",
+  "tag": "section",
+  "class": "section section-collection-list",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "指定メニュー内のコレクションをアルファベット順に自動表示します。ストア追加はメニューに項目を足すだけです。"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "メニュー（ストア一覧の元データ）"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Find By Store",
+      "label": "見出し"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "S" },
+        { "value": "h1", "label": "M" },
+        { "value": "h0", "label": "L" },
+        { "value": "hxl", "label": "XL" },
+        { "value": "hxxl", "label": "XXL" }
+      ],
+      "default": "h1",
+      "label": "見出しサイズ"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        { "value": "adapt", "label": "画像に合わせる" },
+        { "value": "portrait", "label": "縦長" },
+        { "value": "square", "label": "正方形" }
+      ],
+      "default": "square",
+      "label": "画像の比率"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "label": "デスクトップの列数"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        { "value": "1", "label": "1列" },
+        { "value": "2", "label": "2列" },
+        { "value": "3", "label": "3列" }
+      ],
+      "default": "2",
+      "label": "モバイルの列数"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "カラースキーム",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "セクションの余白"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "上の余白",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "下の余白",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Find by Store"
+    }
+  ]
+}
+{% endschema %}
